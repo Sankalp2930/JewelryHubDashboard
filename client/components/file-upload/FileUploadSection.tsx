@@ -17,9 +17,9 @@ export function FileUploadSection({
 }: FileUploadSectionProps) {
   const [isDragActive, setIsDragActive] = useState(false);
   const [fileName, setFileName] = useState<string | null>(null);
-  const [uploadStatus, setUploadStatus] = useState<"idle" | "success" | "error">(
-    "idle"
-  );
+  const [uploadStatus, setUploadStatus] = useState<
+    "idle" | "success" | "error"
+  >("idle");
 
   const handleDrag = (e: React.DragEvent) => {
     e.preventDefault();
@@ -44,7 +44,9 @@ export function FileUploadSection({
 
   const handleFileSelect = (file: File) => {
     const extension = file.name.split(".").pop()?.toLowerCase();
-    const validFormats = acceptedFormats.map((f) => f.toLowerCase().replace(".", ""));
+    const validFormats = acceptedFormats.map((f) =>
+      f.toLowerCase().replace(".", ""),
+    );
 
     if (validFormats.includes(extension || "")) {
       setFileName(file.name);
@@ -85,7 +87,7 @@ export function FileUploadSection({
           "relative rounded-lg border-2 border-dashed p-8 text-center transition-all",
           isDragActive
             ? "border-blue-400 bg-blue-50"
-            : "border-slate-300 bg-slate-50 hover:border-slate-400"
+            : "border-slate-300 bg-slate-50 hover:border-slate-400",
         )}
       >
         <input
@@ -129,7 +131,9 @@ export function FileUploadSection({
         <div className="mt-4 flex items-center justify-between rounded-lg bg-green-50 p-3 border border-green-200">
           <div className="flex items-center gap-3">
             <Check className="h-5 w-5 text-green-600" />
-            <span className="text-sm font-medium text-green-900">{fileName}</span>
+            <span className="text-sm font-medium text-green-900">
+              {fileName}
+            </span>
           </div>
           <Button
             variant="ghost"

@@ -108,7 +108,10 @@ export function StoneDetailsTable() {
           </thead>
           <tbody>
             {stones.map((stone) => (
-              <tr key={stone.id} className="border-b border-slate-100 hover:bg-slate-50">
+              <tr
+                key={stone.id}
+                className="border-b border-slate-100 hover:bg-slate-50"
+              >
                 <td className="px-3 py-2">
                   <select className="rounded border border-slate-300 px-2 py-1 text-xs">
                     <option>Diamond</option>
@@ -191,7 +194,10 @@ export function StoneDetailsTable() {
               </tr>
             ))}
             <tr className="bg-slate-50">
-              <td colSpan={11} className="px-3 py-2 text-right font-semibold text-slate-900">
+              <td
+                colSpan={11}
+                className="px-3 py-2 text-right font-semibold text-slate-900"
+              >
                 Total
               </td>
               <td className="px-3 py-2 text-center font-semibold text-slate-900">
@@ -203,11 +209,7 @@ export function StoneDetailsTable() {
       </div>
 
       {/* Add Stone Button */}
-      <Button
-        onClick={addStone}
-        variant="outline"
-        className="mt-4"
-      >
+      <Button onClick={addStone} variant="outline" className="mt-4">
         <Plus className="h-4 w-4 mr-2" />
         Add Stone
       </Button>

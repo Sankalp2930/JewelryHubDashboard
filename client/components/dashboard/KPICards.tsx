@@ -91,7 +91,7 @@ export function KPICards() {
           key={index}
           className={cn(
             "rounded-lg border-2 p-4 transition-all hover:shadow-md",
-            colorMap[kpi.color]
+            colorMap[kpi.color],
           )}
         >
           <div className="flex items-start justify-between">
@@ -110,7 +110,12 @@ export function KPICards() {
                 )}
               </div>
             </div>
-            <div className={cn("h-10 w-10 rounded-lg bg-white flex items-center justify-center", iconColorMap[kpi.color])}>
+            <div
+              className={cn(
+                "h-10 w-10 rounded-lg bg-white flex items-center justify-center",
+                iconColorMap[kpi.color],
+              )}
+            >
               {kpi.icon}
             </div>
           </div>
@@ -121,7 +126,7 @@ export function KPICards() {
                 "mt-3 flex items-center gap-1 text-xs font-semibold",
                 kpi.trend === "up" && "text-green-600",
                 kpi.trend === "down" && "text-slate-600",
-                kpi.trend === "stable" && "text-slate-500"
+                kpi.trend === "stable" && "text-slate-500",
               )}
             >
               <span>

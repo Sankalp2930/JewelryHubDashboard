@@ -119,7 +119,7 @@ export function InventoryOverview() {
                 <span
                   className={cn(
                     "text-xs font-semibold px-2 py-1 rounded",
-                    statusConfig[item.status].badge
+                    statusConfig[item.status].badge,
                   )}
                 >
                   {statusConfig[item.status].text}
@@ -135,7 +135,7 @@ export function InventoryOverview() {
               <div
                 className={cn(
                   "h-full transition-all",
-                  statusConfig[item.status].bar
+                  statusConfig[item.status].bar,
                 )}
                 style={{
                   width: `${Math.min((item.quantity / 100) * 100, 100)}%`,

@@ -1,11 +1,4 @@
-import {
-  Plus,
-  FileText,
-  Send,
-  Download,
-  Search,
-  Settings,
-} from "lucide-react";
+import { Plus, FileText, Send, Download, Search, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface QuickAction {
@@ -64,12 +57,20 @@ export function QuickActions() {
         {actions.map((action, index) => (
           <Button
             key={index}
-            variant={action.color === "primary" ? "default" : action.color === "secondary" ? "secondary" : "outline"}
+            variant={
+              action.color === "primary"
+                ? "default"
+                : action.color === "secondary"
+                  ? "secondary"
+                  : "outline"
+            }
             className="flex flex-col items-center justify-center h-auto py-3 px-2 gap-2"
             title={action.tooltip}
           >
             {action.icon}
-            <span className="text-xs font-medium text-center">{action.label}</span>
+            <span className="text-xs font-medium text-center">
+              {action.label}
+            </span>
           </Button>
         ))}
       </div>

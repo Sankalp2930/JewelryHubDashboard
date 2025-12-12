@@ -23,7 +23,8 @@ interface AccessibleSection {
 const sections: AccessibleSection[] = [
   {
     title: "File Upload",
-    description: "Upload and manage internal files, certificates, and documents",
+    description:
+      "Upload and manage internal files, certificates, and documents",
     icon: <Upload className="h-6 w-6" />,
     color: "blue",
   },
@@ -76,14 +77,16 @@ const colorMap = {
   green: "bg-green-50 border-green-200 text-green-700 hover:border-green-300",
   purple:
     "bg-purple-50 border-purple-200 text-purple-700 hover:border-purple-300",
-  amber:
-    "bg-amber-50 border-amber-200 text-amber-700 hover:border-amber-300",
+  amber: "bg-amber-50 border-amber-200 text-amber-700 hover:border-amber-300",
   red: "bg-red-50 border-red-200 text-red-700 hover:border-red-300",
-  slate:
-    "bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-300",
+  slate: "bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-300",
 };
 
-export function WelcomeSection({ userName = "Sankalp" }: { userName?: string }) {
+export function WelcomeSection({
+  userName = "Sankalp",
+}: {
+  userName?: string;
+}) {
   const navigate = useNavigate();
 
   const handleSectionClick = (title: string) => {
@@ -100,9 +103,7 @@ export function WelcomeSection({ userName = "Sankalp" }: { userName?: string }) 
         <h1 className="text-3xl font-bold text-slate-900 mb-2">
           Welcome, {userName} 👋
         </h1>
-        <p className="text-slate-600">
-          Here are your accessible sections:
-        </p>
+        <p className="text-slate-600">Here are your accessible sections:</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">

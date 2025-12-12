@@ -98,7 +98,9 @@ export function OrdersOverview() {
   return (
     <div className="rounded-lg border border-slate-200 bg-white p-6">
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-lg font-bold text-slate-900">Recent Orders & Quotations</h2>
+        <h2 className="text-lg font-bold text-slate-900">
+          Recent Orders & Quotations
+        </h2>
         <Button variant="outline" size="sm">
           View All
         </Button>
@@ -110,7 +112,7 @@ export function OrdersOverview() {
             key={order.id}
             className={cn(
               "rounded-lg border border-slate-100 p-4 hover:border-slate-300 transition-colors",
-              priorityConfig[order.priority]
+              priorityConfig[order.priority],
             )}
           >
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -120,7 +122,9 @@ export function OrdersOverview() {
                 <p className="text-sm font-semibold text-slate-900">
                   {order.id}
                 </p>
-                <p className="text-xs text-slate-600 mt-2">{order.customerName}</p>
+                <p className="text-xs text-slate-600 mt-2">
+                  {order.customerName}
+                </p>
               </div>
 
               {/* Description & Type */}
@@ -136,7 +140,7 @@ export function OrdersOverview() {
                   <span
                     className={cn(
                       "text-xs font-semibold px-2 py-1 rounded",
-                      statusConfig[order.status].badge
+                      statusConfig[order.status].badge,
                     )}
                   >
                     {statusConfig[order.status].label}

@@ -29,7 +29,8 @@ export default function Quoter() {
               Quoter - Jewelry Quote Generator
             </h1>
             <p className="mt-1 text-sm text-slate-600">
-              Create and manage jewelry quotations with detailed cost calculations
+              Create and manage jewelry quotations with detailed cost
+              calculations
             </p>
           </div>
         </div>
@@ -71,16 +72,17 @@ export default function Quoter() {
               <Button variant="outline" size="sm">
                 Variables
               </Button>
-              <Button variant="outline" size="sm" className="text-red-600 hover:text-red-700">
+              <Button
+                variant="outline"
+                size="sm"
+                className="text-red-600 hover:text-red-700"
+              >
                 <Trash2 className="h-4 w-4 mr-2" />
                 Remove
               </Button>
             </div>
             <div className="flex items-center gap-3">
-              <Button
-                variant="outline"
-                onClick={() => navigate("/")}
-              >
+              <Button variant="outline" onClick={() => navigate("/")}>
                 Cancel
               </Button>
               <Button className="bg-blue-600 hover:bg-blue-700">

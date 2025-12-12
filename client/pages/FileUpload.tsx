@@ -133,10 +133,7 @@ export default function FileUpload() {
             </p>
           </div>
           <div className="flex items-center gap-3">
-            <Button
-              variant="outline"
-              onClick={() => navigate("/")}
-            >
+            <Button variant="outline" onClick={() => navigate("/")}>
               Cancel
             </Button>
             <Button className="bg-slate-900 hover:bg-slate-800">

@@ -5,9 +5,7 @@ export function QuoteDetailsForm() {
   return (
     <div className="rounded-lg border border-slate-200 bg-white p-6">
       <div className="flex items-center justify-between mb-6">
-        <h3 className="text-lg font-semibold text-slate-900">
-          Quote Details
-        </h3>
+        <h3 className="text-lg font-semibold text-slate-900">Quote Details</h3>
         <Button variant="outline" size="sm">
           <Eye className="h-4 w-4 mr-2" />
           View Past Proposals

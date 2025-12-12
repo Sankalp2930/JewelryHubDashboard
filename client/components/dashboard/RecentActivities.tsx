@@ -24,8 +24,7 @@ const activities: Activity[] = [
     id: "1",
     type: "alert",
     title: "Critical: Low Stock Alert",
-    description:
-      "Emerald Cut Diamonds (2.0ct+) inventory level critically low",
+    description: "Emerald Cut Diamonds (2.0ct+) inventory level critically low",
     timestamp: "2 hours ago",
     icon: <AlertTriangle className="h-5 w-5" />,
     actionRequired: true,
@@ -112,17 +111,12 @@ export function RecentActivities() {
               key={activity.id}
               className={cn(
                 "rounded-lg border p-4 transition-colors hover:shadow-sm",
-                config.container
+                config.container,
               )}
             >
               <div className="flex items-start gap-4">
                 {/* Icon */}
-                <div
-                  className={cn(
-                    "flex-shrink-0 mt-1",
-                    config.icon
-                  )}
-                >
+                <div className={cn("flex-shrink-0 mt-1", config.icon)}>
                   {activity.icon}
                 </div>
 
@@ -130,12 +124,7 @@ export function RecentActivities() {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex-1">
-                      <h3
-                        className={cn(
-                          "text-sm font-semibold",
-                          config.title
-                        )}
-                      >
+                      <h3 className={cn("text-sm font-semibold", config.title)}>
                         {activity.title}
                         {activity.actionRequired && (
                           <span className="ml-2 inline-block h-2 w-2 rounded-full bg-red-500" />
@@ -144,7 +133,7 @@ export function RecentActivities() {
                       <p
                         className={cn(
                           "mt-1 text-xs leading-relaxed",
-                          config.desc
+                          config.desc,
                         )}
                       >
                         {activity.description}
@@ -155,7 +144,7 @@ export function RecentActivities() {
                     <div
                       className={cn(
                         "flex-shrink-0 text-xs font-medium flex items-center gap-1 whitespace-nowrap",
-                        config.time
+                        config.time,
                       )}
                     >
                       <Clock className="h-3 w-3" />

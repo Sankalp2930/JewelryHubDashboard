@@ -32,7 +32,10 @@ export function DashboardHeader({
           {/* Status Indicator */}
           <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-50 border border-slate-200">
             <span
-              className={cn("h-2 w-2 rounded-full", "bg-green-500 animate-pulse")}
+              className={cn(
+                "h-2 w-2 rounded-full",
+                "bg-green-500 animate-pulse",
+              )}
             />
             <span className="text-xs font-medium text-slate-700">
               System Online
