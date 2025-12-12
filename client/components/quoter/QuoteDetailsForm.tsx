@@ -1,12 +1,18 @@
-import { Copy } from "lucide-react";
+import { Copy, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export function QuoteDetailsForm() {
   return (
     <div className="rounded-lg border border-slate-200 bg-white p-6">
-      <h3 className="mb-6 text-lg font-semibold text-slate-900">
-        Quote Details
-      </h3>
+      <div className="flex items-center justify-between mb-6">
+        <h3 className="text-lg font-semibold text-slate-900">
+          Quote Details
+        </h3>
+        <Button variant="outline" size="sm">
+          <Eye className="h-4 w-4 mr-2" />
+          View Past Proposals
+        </Button>
+      </div>
 
       {/* Title and Style Row */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
