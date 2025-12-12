@@ -110,8 +110,8 @@ export default function FileUpload() {
           </ul>
         </div>
 
-        {/* Upload Sections */}
-        <div className="space-y-6">
+        {/* Upload Sections - 4x2 Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {uploadConfigs.map((config) => (
             <FileUploadSection
               key={config.id}
