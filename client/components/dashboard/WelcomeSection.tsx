@@ -84,6 +84,14 @@ const colorMap = {
 };
 
 export function WelcomeSection({ userName = "Sankalp" }: { userName?: string }) {
+  const navigate = useNavigate();
+
+  const handleSectionClick = (title: string) => {
+    if (title === "File Upload") {
+      navigate("/file-upload");
+    }
+  };
+
   return (
     <div className="rounded-lg border-2 border-slate-200 bg-white p-8">
       <div className="text-center mb-8">
@@ -99,6 +107,7 @@ export function WelcomeSection({ userName = "Sankalp" }: { userName?: string }) 
         {sections.map((section, index) => (
           <button
             key={index}
+            onClick={() => handleSectionClick(section.title)}
             className={`rounded-lg border-2 p-4 transition-all hover:shadow-md text-left group ${colorMap[section.color]}`}
             title={section.description}
           >
