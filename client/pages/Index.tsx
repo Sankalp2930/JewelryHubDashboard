@@ -1,62 +1,58 @@
-import { DemoResponse } from "@shared/api";
-import { useEffect, useState } from "react";
+import { DashboardHeader } from "@/components/dashboard/Header";
+import { WelcomeSection } from "@/components/dashboard/WelcomeSection";
+import { KPICards } from "@/components/dashboard/KPICards";
+import { QuickActions } from "@/components/dashboard/QuickActions";
+import { InventoryOverview } from "@/components/dashboard/InventoryOverview";
+import { OrdersOverview } from "@/components/dashboard/OrdersOverview";
+import { RecentActivities } from "@/components/dashboard/RecentActivities";
 
 export default function Index() {
-  const [exampleFromServer, setExampleFromServer] = useState("");
-  // Fetch users on component mount
-  useEffect(() => {
-    fetchDemo();
-  }, []);
-
-  // Example of how to fetch data from the server (if needed)
-  const fetchDemo = async () => {
-    try {
-      const response = await fetch("/api/demo");
-      const data = (await response.json()) as DemoResponse;
-      setExampleFromServer(data.message);
-    } catch (error) {
-      console.error("Error fetching hello:", error);
-    }
-  };
+  const userName = "Sankalp";
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200">
-      <div className="text-center">
-        {/* TODO: FUSION_GENERATION_APP_PLACEHOLDER replace everything here with the actual app! */}
-        <h1 className="text-2xl font-semibold text-slate-800 flex items-center justify-center gap-3">
-          <svg
-            className="animate-spin h-8 w-8 text-slate-400"
-            viewBox="0 0 50 50"
-          >
-            <circle
-              className="opacity-30"
-              cx="25"
-              cy="25"
-              r="20"
-              stroke="currentColor"
-              strokeWidth="5"
-              fill="none"
-            />
-            <circle
-              className="text-slate-600"
-              cx="25"
-              cy="25"
-              r="20"
-              stroke="currentColor"
-              strokeWidth="5"
-              fill="none"
-              strokeDasharray="100"
-              strokeDashoffset="75"
-            />
-          </svg>
-          Generating your app...
-        </h1>
-        <p className="mt-4 text-slate-600 max-w-md">
-          Watch the chat on the left for updates that might need your attention
-          to finish generating
-        </p>
-        <p className="mt-4 hidden max-w-md">{exampleFromServer}</p>
-      </div>
+    <div className="min-h-screen bg-slate-50">
+      {/* Fixed Header */}
+      <DashboardHeader userName={userName} unreadNotifications={3} />
+
+      {/* Main Content */}
+      <main className="flex-1 p-6 max-w-7xl mx-auto">
+        {/* Welcome Section - Only shown on first view or can be minimized */}
+        <WelcomeSection userName={userName} />
+
+        {/* Key Performance Indicators */}
+        <section className="mt-8">
+          <KPICards />
+        </section>
+
+        {/* Quick Actions */}
+        <section className="mt-8">
+          <QuickActions />
+        </section>
+
+        {/* Two Column Layout for Main Content */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-8">
+          {/* Left Column: Inventory and Orders - Takes 2 cols on large screens */}
+          <div className="lg:col-span-2 space-y-8">
+            <InventoryOverview />
+            <OrdersOverview />
+          </div>
+
+          {/* Right Column: Recent Activities - Takes 1 col on large screens */}
+          <RecentActivities />
+        </div>
+
+        {/* Footer spacing */}
+        <div className="mt-12 text-center text-sm text-slate-500">
+          <p>
+            Last synced:{" "}
+            {new Date().toLocaleTimeString([], {
+              hour: "2-digit",
+              minute: "2-digit",
+            })}{" "}
+            • All data is current as of this moment
+          </p>
+        </div>
+      </main>
     </div>
   );
 }
