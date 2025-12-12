@@ -89,6 +89,8 @@ export function WelcomeSection({ userName = "Sankalp" }: { userName?: string }) 
   const handleSectionClick = (title: string) => {
     if (title === "File Upload") {
       navigate("/file-upload");
+    } else if (title === "Quoter") {
+      navigate("/quoter");
     }
   };
 
