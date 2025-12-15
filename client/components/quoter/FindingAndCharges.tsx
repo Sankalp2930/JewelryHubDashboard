@@ -19,66 +19,66 @@ export function FindingAndCharges() {
         <div className="overflow-x-auto -mx-3 sm:mx-0 px-3 sm:px-0">
           <table className="w-full text-xs sm:text-sm">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50">
-                <th className="px-3 py-2 text-left font-semibold text-slate-700">
+              <tr className="border-b border-slate-200 bg-slate-50 whitespace-nowrap">
+                <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-left font-semibold text-slate-700">
                   Type
                 </th>
-                <th className="px-3 py-2 text-left font-semibold text-slate-700">
+                <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-left font-semibold text-slate-700">
                   Size
                 </th>
-                <th className="px-3 py-2 text-center font-semibold text-slate-700">
+                <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center font-semibold text-slate-700">
                   Qty
                 </th>
-                <th className="px-3 py-2 text-center font-semibold text-slate-700">
+                <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center font-semibold text-slate-700">
                   Rate
                 </th>
-                <th className="px-3 py-2 text-center font-semibold text-slate-700">
+                <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center font-semibold text-slate-700">
                   Cost
                 </th>
-                <th className="px-3 py-2 text-left font-semibold text-slate-700">
+                <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-left font-semibold text-slate-700">
                   Remark
                 </th>
               </tr>
             </thead>
             <tbody>
               {findings.map((finding) => (
-                <tr key={finding.id} className="border-b border-slate-100">
-                  <td className="px-3 py-2">
+                <tr key={finding.id} className="border-b border-slate-100 whitespace-nowrap">
+                  <td className="px-1.5 sm:px-3 py-1.5 sm:py-2">
                     <input
                       type="text"
                       placeholder="Type"
-                      className="w-32 rounded border border-slate-300 px-2 py-1 text-xs"
+                      className="w-24 sm:w-32 rounded border border-slate-300 px-1 sm:px-2 py-0.5 sm:py-1 text-xs"
                     />
                   </td>
-                  <td className="px-3 py-2">
+                  <td className="px-1.5 sm:px-3 py-1.5 sm:py-2">
                     <input
                       type="text"
                       placeholder="Size"
-                      className="w-24 rounded border border-slate-300 px-2 py-1 text-xs"
+                      className="w-20 sm:w-24 rounded border border-slate-300 px-1 sm:px-2 py-0.5 sm:py-1 text-xs"
                     />
                   </td>
-                  <td className="px-3 py-2 text-center">
+                  <td className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center">
                     <input
                       type="number"
                       defaultValue="0"
-                      className="w-16 rounded border border-slate-300 px-2 py-1 text-xs text-center"
+                      className="w-12 sm:w-16 rounded border border-slate-300 px-1 sm:px-2 py-0.5 sm:py-1 text-xs text-center"
                     />
                   </td>
-                  <td className="px-3 py-2 text-center">
+                  <td className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center">
                     <input
                       type="number"
                       defaultValue="0"
-                      className="w-16 rounded border border-slate-300 px-2 py-1 text-xs text-center"
+                      className="w-12 sm:w-16 rounded border border-slate-300 px-1 sm:px-2 py-0.5 sm:py-1 text-xs text-center"
                     />
                   </td>
-                  <td className="px-3 py-2 text-center font-semibold text-slate-900">
+                  <td className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center font-semibold text-slate-900">
                     0.00
                   </td>
-                  <td className="px-3 py-2">
+                  <td className="px-1.5 sm:px-3 py-1.5 sm:py-2">
                     <input
                       type="text"
                       placeholder="Remark"
-                      className="w-24 rounded border border-slate-300 px-2 py-1 text-xs"
+                      className="w-20 sm:w-24 rounded border border-slate-300 px-1 sm:px-2 py-0.5 sm:py-1 text-xs"
                     />
                   </td>
                 </tr>
