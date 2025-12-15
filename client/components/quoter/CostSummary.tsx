@@ -16,25 +16,25 @@ export function CostSummary() {
   ];
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-6">
-      <h3 className="mb-6 text-lg font-semibold text-slate-900">
+    <div className="rounded-lg border border-slate-200 bg-white p-3 sm:p-6">
+      <h3 className="mb-4 sm:mb-6 text-base sm:text-lg font-semibold text-slate-900">
         Cost Summary
       </h3>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-8">
         {/* Left Side - Costs */}
-        <div className="space-y-3">
+        <div className="space-y-2 sm:space-y-3">
           {costs.map((cost, index) => (
             <div
               key={index}
-              className={`flex justify-between items-center py-2 ${
+              className={`flex justify-between items-center py-1 sm:py-2 text-xs sm:text-sm ${
                 cost.highlight
-                  ? "border-t-2 border-slate-300 pt-4 font-semibold text-slate-900"
+                  ? "border-t-2 border-slate-300 pt-2 sm:pt-4 font-semibold text-slate-900"
                   : "text-slate-700"
               }`}
             >
               <span>{cost.label}</span>
-              <span className={cost.highlight ? "text-lg" : ""}>
+              <span className={cost.highlight ? "text-base sm:text-lg" : ""}>
                 {cost.value}
               </span>
             </div>
@@ -42,9 +42,9 @@ export function CostSummary() {
         </div>
 
         {/* Right Side - Pricing */}
-        <div className="space-y-3">
+        <div className="space-y-2 sm:space-y-3">
           {pricing.map((item, index) => (
-            <div key={index} className="flex justify-between items-center py-2">
+            <div key={index} className="flex justify-between items-center py-1 sm:py-2 text-xs sm:text-sm">
               <span className="text-slate-700">{item.label}</span>
               <span className="font-semibold text-slate-900">{item.value}</span>
             </div>
