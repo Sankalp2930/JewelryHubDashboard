@@ -110,97 +110,97 @@ export function StoneDetailsTable() {
             {stones.map((stone) => (
               <tr
                 key={stone.id}
-                className="border-b border-slate-100 hover:bg-slate-50"
+                className="border-b border-slate-100 hover:bg-slate-50 whitespace-nowrap"
               >
-                <td className="px-3 py-2">
-                  <select className="rounded border border-slate-300 px-2 py-1 text-xs">
+                <td className="px-1.5 sm:px-3 py-1.5 sm:py-2">
+                  <select className="rounded border border-slate-300 px-1 sm:px-2 py-0.5 sm:py-1 text-xs">
                     <option>Diamond</option>
                     <option>Ruby</option>
                     <option>Sapphire</option>
                     <option>Emerald</option>
                   </select>
                 </td>
-                <td className="px-3 py-2">
-                  <select className="rounded border border-slate-300 px-2 py-1 text-xs">
+                <td className="px-1.5 sm:px-3 py-1.5 sm:py-2">
+                  <select className="rounded border border-slate-300 px-1 sm:px-2 py-0.5 sm:py-1 text-xs">
                     <option>QA</option>
                     <option>QB</option>
                     <option>QC</option>
                   </select>
                 </td>
-                <td className="px-3 py-2">
-                  <select className="rounded border border-slate-300 px-2 py-1 text-xs">
+                <td className="px-1.5 sm:px-3 py-1.5 sm:py-2">
+                  <select className="rounded border border-slate-300 px-1 sm:px-2 py-0.5 sm:py-1 text-xs">
                     <option>Round</option>
                     <option>Oval</option>
                     <option>Cushion</option>
                     <option>Emerald</option>
                   </select>
                 </td>
-                <td className="px-3 py-2">
-                  <select className="rounded border border-slate-300 px-2 py-1 text-xs">
+                <td className="px-1.5 sm:px-3 py-1.5 sm:py-2">
+                  <select className="rounded border border-slate-300 px-1 sm:px-2 py-0.5 sm:py-1 text-xs">
                     <option>Small</option>
                     <option>Medium</option>
                     <option>Large</option>
                   </select>
                 </td>
-                <td className="px-3 py-2 text-center">
+                <td className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center">
                   <input
                     type="number"
                     defaultValue="0"
-                    className="w-16 rounded border border-slate-300 px-2 py-1 text-xs text-center"
+                    className="w-12 sm:w-16 rounded border border-slate-300 px-1 sm:px-2 py-0.5 sm:py-1 text-xs text-center"
                   />
                 </td>
-                <td className="px-3 py-2 text-center">
+                <td className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center">
                   <input
                     type="number"
                     defaultValue="0"
-                    className="w-16 rounded border border-slate-300 px-2 py-1 text-xs text-center"
+                    className="w-12 sm:w-16 rounded border border-slate-300 px-1 sm:px-2 py-0.5 sm:py-1 text-xs text-center"
                   />
                 </td>
-                <td className="px-3 py-2 text-center">
+                <td className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center">
                   <input
                     type="number"
                     defaultValue="0"
-                    className="w-16 rounded border border-slate-300 px-2 py-1 text-xs text-center"
+                    className="w-12 sm:w-16 rounded border border-slate-300 px-1 sm:px-2 py-0.5 sm:py-1 text-xs text-center"
                   />
                 </td>
-                <td className="px-3 py-2 text-center font-semibold text-slate-900">
+                <td className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center font-semibold text-slate-900">
                   0.000
                 </td>
-                <td className="px-3 py-2 text-center font-semibold text-slate-900">
+                <td className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center font-semibold text-slate-900">
                   0.00
                 </td>
-                <td className="px-3 py-2">
-                  <select className="rounded border border-slate-300 px-2 py-1 text-xs">
+                <td className="px-1.5 sm:px-3 py-1.5 sm:py-2">
+                  <select className="rounded border border-slate-300 px-1 sm:px-2 py-0.5 sm:py-1 text-xs">
                     <option>Prong</option>
                     <option>Bezel</option>
                     <option>Tension</option>
                   </select>
                 </td>
-                <td className="px-3 py-2">
+                <td className="px-1.5 sm:px-3 py-1.5 sm:py-2">
                   <input
                     type="text"
                     placeholder="Add remark"
-                    className="w-20 rounded border border-slate-300 px-2 py-1 text-xs"
+                    className="w-16 sm:w-20 rounded border border-slate-300 px-1 sm:px-2 py-0.5 sm:py-1 text-xs"
                   />
                 </td>
-                <td className="px-3 py-2 text-center">
+                <td className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center">
                   <button
                     onClick={() => removeStone(stone.id)}
                     className="text-red-500 hover:text-red-700"
                   >
-                    <X className="h-4 w-4" />
+                    <X className="h-3 sm:h-4 w-3 sm:w-4" />
                   </button>
                 </td>
               </tr>
             ))}
-            <tr className="bg-slate-50">
+            <tr className="bg-slate-50 whitespace-nowrap">
               <td
                 colSpan={11}
-                className="px-3 py-2 text-right font-semibold text-slate-900"
+                className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-right font-semibold text-slate-900"
               >
                 Total
               </td>
-              <td className="px-3 py-2 text-center font-semibold text-slate-900">
+              <td className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center font-semibold text-slate-900">
                 0
               </td>
             </tr>
