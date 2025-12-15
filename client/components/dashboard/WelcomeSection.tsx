@@ -98,27 +98,27 @@ export function WelcomeSection({
   };
 
   return (
-    <div className="rounded-lg border-2 border-slate-200 bg-white p-8">
-      <div className="text-center mb-8">
-        <h1 className="text-3xl font-bold text-slate-900 mb-2">
+    <div className="rounded-lg border-2 border-slate-200 bg-white p-4 sm:p-6 md:p-8">
+      <div className="text-center mb-6 sm:mb-8">
+        <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">
           Welcome, {userName} 👋
         </h1>
-        <p className="text-slate-600">Here are your accessible sections:</p>
+        <p className="text-sm sm:text-base text-slate-600">Here are your accessible sections:</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {sections.map((section, index) => (
           <button
             key={index}
             onClick={() => handleSectionClick(section.title)}
-            className={`rounded-lg border-2 p-4 transition-all hover:shadow-md text-left group ${colorMap[section.color]}`}
+            className={`rounded-lg border-2 p-3 sm:p-4 transition-all hover:shadow-md text-left group ${colorMap[section.color]}`}
             title={section.description}
           >
             <div className="flex items-start justify-between mb-2">
-              <div className="p-2 bg-white rounded-lg">{section.icon}</div>
-              <ArrowRight className="h-4 w-4 opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="p-1.5 sm:p-2 bg-white rounded-lg">{section.icon}</div>
+              <ArrowRight className="h-3 sm:h-4 w-3 sm:w-4 opacity-0 group-hover:opacity-100 transition-opacity" />
             </div>
-            <h3 className="font-semibold text-sm mb-1">{section.title}</h3>
+            <h3 className="font-semibold text-xs sm:text-sm mb-1">{section.title}</h3>
             <p className="text-xs opacity-75 leading-relaxed">
               {section.description}
             </p>
