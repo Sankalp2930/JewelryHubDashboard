@@ -98,52 +98,50 @@ const typeConfig = {
 
 export function RecentActivities() {
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-6">
-      <h2 className="mb-6 text-lg font-bold text-slate-900">
+    <div className="rounded-lg border border-slate-200 bg-white p-3 sm:p-6">
+      <h2 className="mb-4 sm:mb-6 text-base sm:text-lg font-bold text-slate-900">
         Recent Activities & Alerts
       </h2>
 
-      <div className="space-y-3">
+      <div className="space-y-2 sm:space-y-3">
         {activities.map((activity) => {
           const config = typeConfig[activity.type];
           return (
             <div
               key={activity.id}
               className={cn(
-                "rounded-lg border p-4 transition-colors hover:shadow-sm",
+                "rounded-lg border p-2.5 sm:p-4 transition-colors hover:shadow-sm",
                 config.container,
               )}
             >
-              <div className="flex items-start gap-4">
+              <div className="flex items-start gap-2 sm:gap-4">
                 {/* Icon */}
-                <div className={cn("flex-shrink-0 mt-1", config.icon)}>
-                  {activity.icon}
+                <div className={cn("flex-shrink-0 mt-0.5 sm:mt-1", config.icon)}>
+                  <span className="block h-4 w-4 sm:h-5 sm:w-5">{activity.icon}</span>
                 </div>
 
                 {/* Content */}
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex-1">
-                      <h3 className={cn("text-sm font-semibold", config.title)}>
-                        {activity.title}
-                        {activity.actionRequired && (
-                          <span className="ml-2 inline-block h-2 w-2 rounded-full bg-red-500" />
-                        )}
-                      </h3>
-                      <p
-                        className={cn(
-                          "mt-1 text-xs leading-relaxed",
-                          config.desc,
-                        )}
-                      >
-                        {activity.description}
-                      </p>
-                    </div>
+                  <div className="flex flex-col gap-1">
+                    <h3 className={cn("text-xs sm:text-sm font-semibold", config.title)}>
+                      {activity.title}
+                      {activity.actionRequired && (
+                        <span className="ml-2 inline-block h-1.5 w-1.5 rounded-full bg-red-500" />
+                      )}
+                    </h3>
+                    <p
+                      className={cn(
+                        "text-xs leading-relaxed line-clamp-2",
+                        config.desc,
+                      )}
+                    >
+                      {activity.description}
+                    </p>
 
                     {/* Time */}
                     <div
                       className={cn(
-                        "flex-shrink-0 text-xs font-medium flex items-center gap-1 whitespace-nowrap",
+                        "flex-shrink-0 text-xs font-medium flex items-center gap-1 whitespace-nowrap mt-1 sm:mt-0",
                         config.time,
                       )}
                     >
@@ -159,8 +157,8 @@ export function RecentActivities() {
       </div>
 
       {/* Load More Link */}
-      <div className="mt-6 text-center">
-        <button className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">
+      <div className="mt-4 sm:mt-6 text-center">
+        <button className="text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">
           View all activities →
         </button>
       </div>
