@@ -13,7 +13,7 @@ export function QuoteDetailsForm() {
       </div>
 
       {/* Title and Style Row */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-4 sm:mb-6">
         <div>
           <label className="block text-xs font-semibold text-slate-600 mb-2">
             Quote Title
@@ -21,34 +21,34 @@ export function QuoteDetailsForm() {
           <input
             type="text"
             placeholder="Enter title"
-            className="w-full rounded border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+            className="w-full rounded border border-slate-300 px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm focus:border-blue-500 focus:outline-none"
           />
         </div>
         <div>
           <label className="block text-xs font-semibold text-slate-600 mb-2">
             Style
           </label>
-          <div className="flex gap-2">
+          <div className="flex gap-1 sm:gap-2">
             <input
               type="text"
               placeholder="Enter style"
-              className="flex-1 rounded border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+              className="flex-1 rounded border border-slate-300 px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm focus:border-blue-500 focus:outline-none"
             />
-            <Button variant="outline" size="sm">
-              <Copy className="h-4 w-4" />
-              Copy Summary
+            <Button variant="outline" size="sm" className="text-xs sm:text-sm flex-shrink-0">
+              <Copy className="h-3 sm:h-4 w-3 sm:w-4" />
+              <span className="hidden sm:inline ml-1">Copy</span>
             </Button>
           </div>
         </div>
       </div>
 
       {/* Category, Vendor, Origin Row */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-4 sm:mb-6">
         <div>
           <label className="block text-xs font-semibold text-slate-600 mb-2">
             Category
           </label>
-          <select className="w-full rounded border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none">
+          <select className="w-full rounded border border-slate-300 px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm focus:border-blue-500 focus:outline-none">
             <option>Ring</option>
             <option>Necklace</option>
             <option>Bracelet</option>
@@ -59,7 +59,7 @@ export function QuoteDetailsForm() {
           <label className="block text-xs font-semibold text-slate-600 mb-2">
             Vendor
           </label>
-          <select className="w-full rounded border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none">
+          <select className="w-full rounded border border-slate-300 px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm focus:border-blue-500 focus:outline-none">
             <option>CS</option>
             <option>Vendor 2</option>
             <option>Vendor 3</option>
@@ -69,7 +69,7 @@ export function QuoteDetailsForm() {
           <label className="block text-xs font-semibold text-slate-600 mb-2">
             Origin
           </label>
-          <select className="w-full rounded border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none">
+          <select className="w-full rounded border border-slate-300 px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm focus:border-blue-500 focus:outline-none">
             <option>Lab</option>
             <option>Mine</option>
             <option>Recycled</option>
@@ -78,12 +78,12 @@ export function QuoteDetailsForm() {
       </div>
 
       {/* Gold Type and Weight Row */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-4 sm:mb-6">
         <div>
           <label className="block text-xs font-semibold text-slate-600 mb-2">
             Gold Type
           </label>
-          <select className="w-full rounded border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none">
+          <select className="w-full rounded border border-slate-300 px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm focus:border-blue-500 focus:outline-none">
             <option>14K</option>
             <option>18K</option>
             <option>22K</option>
@@ -97,7 +97,7 @@ export function QuoteDetailsForm() {
           <input
             type="number"
             defaultValue="1"
-            className="w-full rounded border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+            className="w-full rounded border border-slate-300 px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm focus:border-blue-500 focus:outline-none"
           />
         </div>
         <div>
@@ -107,38 +107,38 @@ export function QuoteDetailsForm() {
           <input
             type="number"
             defaultValue="86.33"
-            className="w-full rounded border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+            className="w-full rounded border border-slate-300 px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm focus:border-blue-500 focus:outline-none"
           />
         </div>
       </div>
 
       {/* Markup */}
-      <div className="mt-4">
+      <div className="mt-3 sm:mt-4">
         <label className="block text-xs font-semibold text-slate-600 mb-2">
           Markup (%)
         </label>
         <input
           type="number"
           defaultValue="50"
-          className="w-full md:w-1/3 rounded border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+          className="w-full sm:w-1/3 rounded border border-slate-300 px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm focus:border-blue-500 focus:outline-none"
         />
       </div>
 
       {/* Include Duties Checkbox */}
-      <div className="mt-6 flex items-center gap-2 p-3 rounded bg-slate-50 border border-slate-200">
+      <div className="mt-4 sm:mt-6 flex items-center gap-2 p-2 sm:p-3 rounded bg-slate-50 border border-slate-200">
         <input
           type="checkbox"
           id="duties"
           defaultChecked
-          className="h-4 w-4 rounded border-slate-300"
+          className="h-3 sm:h-4 w-3 sm:w-4 rounded border-slate-300"
         />
-        <label htmlFor="duties" className="text-sm font-medium text-slate-700">
+        <label htmlFor="duties" className="text-xs sm:text-sm font-medium text-slate-700">
           Include Duties
         </label>
       </div>
 
       {/* Duties Row */}
-      <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="mt-3 sm:mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
         <div>
           <label className="block text-xs font-semibold text-slate-600 mb-2">
             Duty Metal (%)
@@ -146,7 +146,7 @@ export function QuoteDetailsForm() {
           <input
             type="number"
             defaultValue="18"
-            className="w-full rounded border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+            className="w-full rounded border border-slate-300 px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm focus:border-blue-500 focus:outline-none"
           />
         </div>
         <div>
@@ -156,7 +156,7 @@ export function QuoteDetailsForm() {
           <input
             type="number"
             defaultValue="18"
-            className="w-full rounded border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+            className="w-full rounded border border-slate-300 px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm focus:border-blue-500 focus:outline-none"
           />
         </div>
         <div>
@@ -166,7 +166,7 @@ export function QuoteDetailsForm() {
           <input
             type="number"
             defaultValue="18"
-            className="w-full rounded border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+            className="w-full rounded border border-slate-300 px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm focus:border-blue-500 focus:outline-none"
           />
         </div>
       </div>
