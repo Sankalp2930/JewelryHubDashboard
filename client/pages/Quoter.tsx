@@ -14,30 +14,29 @@ export default function Quoter() {
     <div className="min-h-screen bg-slate-50">
       {/* Header */}
       <div className="sticky top-0 z-40 border-b border-slate-200 bg-white shadow-sm">
-        <div className="flex items-center gap-4 px-6 py-4 max-w-7xl mx-auto">
+        <div className="flex items-center gap-2 sm:gap-4 px-3 sm:px-6 py-3 sm:py-4 max-w-7xl mx-auto">
           <Button
             variant="ghost"
             size="icon"
             onClick={() => navigate("/")}
             title="Go back to dashboard"
-            className="hover:bg-slate-100"
+            className="hover:bg-slate-100 h-9 w-9 sm:h-10 sm:w-10"
           >
-            <ArrowLeft className="h-5 w-5 text-slate-600" />
+            <ArrowLeft className="h-4 sm:h-5 w-4 sm:w-5 text-slate-600" />
           </Button>
-          <div className="flex-1">
-            <h1 className="text-2xl font-bold text-slate-900">
+          <div className="flex-1 min-w-0">
+            <h1 className="text-lg sm:text-2xl font-bold text-slate-900 truncate">
               Quoter - Jewelry Quote Generator
             </h1>
-            <p className="mt-1 text-sm text-slate-600">
-              Create and manage jewelry quotations with detailed cost
-              calculations
+            <p className="mt-0.5 sm:mt-1 text-xs sm:text-sm text-slate-600 line-clamp-1">
+              Create and manage jewelry quotations with detailed cost calculations
             </p>
           </div>
         </div>
       </div>
 
       {/* Main Content */}
-      <main className="flex-1 p-6 max-w-7xl mx-auto">
+      <main className="flex-1 p-3 sm:p-6 max-w-7xl mx-auto">
         {/* Proposal Header */}
         <ProposalHeader />
 
