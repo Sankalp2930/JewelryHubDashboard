@@ -68,9 +68,13 @@ export function FileUploadSection({
     <div className="rounded-lg border border-slate-200 bg-white p-3 sm:p-6">
       {/* Section Header */}
       <div className="mb-3 sm:mb-6">
-        <h3 className="text-base sm:text-lg font-semibold text-slate-900">{title}</h3>
+        <h3 className="text-base sm:text-lg font-semibold text-slate-900">
+          {title}
+        </h3>
         {description && (
-          <p className="mt-0.5 sm:mt-1 text-xs sm:text-sm text-slate-600">{description}</p>
+          <p className="mt-0.5 sm:mt-1 text-xs sm:text-sm text-slate-600">
+            {description}
+          </p>
         )}
         <p className="mt-1.5 sm:mt-2 text-xs text-slate-500">
           Only {acceptedFormats.join(" and ")} files are allowed.

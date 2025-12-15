@@ -116,14 +116,23 @@ export function RecentActivities() {
             >
               <div className="flex items-start gap-2 sm:gap-4">
                 {/* Icon */}
-                <div className={cn("flex-shrink-0 mt-0.5 sm:mt-1", config.icon)}>
-                  <span className="block h-4 w-4 sm:h-5 sm:w-5">{activity.icon}</span>
+                <div
+                  className={cn("flex-shrink-0 mt-0.5 sm:mt-1", config.icon)}
+                >
+                  <span className="block h-4 w-4 sm:h-5 sm:w-5">
+                    {activity.icon}
+                  </span>
                 </div>
 
                 {/* Content */}
                 <div className="flex-1 min-w-0">
                   <div className="flex flex-col gap-1">
-                    <h3 className={cn("text-xs sm:text-sm font-semibold", config.title)}>
+                    <h3
+                      className={cn(
+                        "text-xs sm:text-sm font-semibold",
+                        config.title,
+                      )}
+                    >
                       {activity.title}
                       {activity.actionRequired && (
                         <span className="ml-2 inline-block h-1.5 w-1.5 rounded-full bg-red-500" />

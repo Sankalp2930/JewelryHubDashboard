@@ -103,7 +103,9 @@ export function WelcomeSection({
         <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">
           Welcome, {userName} 👋
         </h1>
-        <p className="text-sm sm:text-base text-slate-600">Here are your accessible sections:</p>
+        <p className="text-sm sm:text-base text-slate-600">
+          Here are your accessible sections:
+        </p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
@@ -115,10 +117,14 @@ export function WelcomeSection({
             title={section.description}
           >
             <div className="flex items-start justify-between mb-2">
-              <div className="p-1.5 sm:p-2 bg-white rounded-lg">{section.icon}</div>
+              <div className="p-1.5 sm:p-2 bg-white rounded-lg">
+                {section.icon}
+              </div>
               <ArrowRight className="h-3 sm:h-4 w-3 sm:w-4 opacity-0 group-hover:opacity-100 transition-opacity" />
             </div>
-            <h3 className="font-semibold text-xs sm:text-sm mb-1">{section.title}</h3>
+            <h3 className="font-semibold text-xs sm:text-sm mb-1">
+              {section.title}
+            </h3>
             <p className="text-xs opacity-75 leading-relaxed">
               {section.description}
             </p>

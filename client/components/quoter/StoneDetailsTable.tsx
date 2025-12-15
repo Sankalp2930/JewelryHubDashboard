@@ -209,7 +209,11 @@ export function StoneDetailsTable() {
       </div>
 
       {/* Add Stone Button */}
-      <Button onClick={addStone} variant="outline" className="mt-3 sm:mt-4 text-xs sm:text-sm">
+      <Button
+        onClick={addStone}
+        variant="outline"
+        className="mt-3 sm:mt-4 text-xs sm:text-sm"
+      >
         <Plus className="h-3 sm:h-4 w-3 sm:w-4 mr-1 sm:mr-2" />
         Add Stone
       </Button>

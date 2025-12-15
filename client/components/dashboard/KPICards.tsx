@@ -135,7 +135,9 @@ export function KPICards() {
                 {kpi.trend === "stable" && "→"}
               </span>
               <span>{kpi.trendValue}</span>
-              <span className="text-slate-500 hidden sm:inline">this month</span>
+              <span className="text-slate-500 hidden sm:inline">
+                this month
+              </span>
             </div>
           )}
         </div>

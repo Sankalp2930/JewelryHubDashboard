@@ -42,7 +42,10 @@ export function FindingAndCharges() {
             </thead>
             <tbody>
               {findings.map((finding) => (
-                <tr key={finding.id} className="border-b border-slate-100 whitespace-nowrap">
+                <tr
+                  key={finding.id}
+                  className="border-b border-slate-100 whitespace-nowrap"
+                >
                   <td className="px-1.5 sm:px-3 py-1.5 sm:py-2">
                     <input
                       type="text"

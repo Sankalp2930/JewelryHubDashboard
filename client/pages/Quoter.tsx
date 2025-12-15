@@ -29,7 +29,8 @@ export default function Quoter() {
               Quoter - Jewelry Quote Generator
             </h1>
             <p className="mt-0.5 sm:mt-1 text-xs sm:text-sm text-slate-600 line-clamp-1">
-              Create and manage jewelry quotations with detailed cost calculations
+              Create and manage jewelry quotations with detailed cost
+              calculations
             </p>
           </div>
         </div>
@@ -64,12 +65,20 @@ export default function Quoter() {
         <div className="mt-6 sm:mt-8 rounded-lg border border-slate-200 bg-white p-3 sm:p-6">
           <div className="flex flex-col gap-3 sm:gap-4">
             <div className="flex flex-wrap items-center gap-2">
-              <Button variant="outline" size="sm" className="text-xs sm:text-sm">
+              <Button
+                variant="outline"
+                size="sm"
+                className="text-xs sm:text-sm"
+              >
                 <Copy className="h-3 sm:h-4 w-3 sm:w-4 mr-1 sm:mr-2" />
                 <span className="hidden sm:inline">Copy Quote</span>
                 <span className="sm:hidden">Copy</span>
               </Button>
-              <Button variant="outline" size="sm" className="text-xs sm:text-sm">
+              <Button
+                variant="outline"
+                size="sm"
+                className="text-xs sm:text-sm"
+              >
                 Variables
               </Button>
               <Button
@@ -83,7 +92,11 @@ export default function Quoter() {
               </Button>
             </div>
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 sm:justify-end">
-              <Button variant="outline" onClick={() => navigate("/")} className="text-xs sm:text-sm">
+              <Button
+                variant="outline"
+                onClick={() => navigate("/")}
+                className="text-xs sm:text-sm"
+              >
                 Cancel
               </Button>
               <Button className="bg-blue-600 hover:bg-blue-700 text-xs sm:text-sm">

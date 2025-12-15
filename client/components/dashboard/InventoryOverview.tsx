@@ -88,7 +88,9 @@ export function InventoryOverview() {
   return (
     <div className="rounded-lg border border-slate-200 bg-white p-3 sm:p-6">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-4 mb-4 sm:mb-6">
-        <h2 className="text-base sm:text-lg font-bold text-slate-900">Inventory Status</h2>
+        <h2 className="text-base sm:text-lg font-bold text-slate-900">
+          Inventory Status
+        </h2>
         <Button variant="outline" size="sm" className="text-xs sm:text-sm">
           View All
         </Button>

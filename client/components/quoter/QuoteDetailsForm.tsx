@@ -5,8 +5,14 @@ export function QuoteDetailsForm() {
   return (
     <div className="rounded-lg border border-slate-200 bg-white p-3 sm:p-6">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-4 mb-4 sm:mb-6">
-        <h3 className="text-base sm:text-lg font-semibold text-slate-900">Quote Details</h3>
-        <Button variant="outline" size="sm" className="text-xs sm:text-sm w-full sm:w-auto">
+        <h3 className="text-base sm:text-lg font-semibold text-slate-900">
+          Quote Details
+        </h3>
+        <Button
+          variant="outline"
+          size="sm"
+          className="text-xs sm:text-sm w-full sm:w-auto"
+        >
           <Eye className="h-3 sm:h-4 w-3 sm:w-4 mr-1 sm:mr-2" />
           View Past Proposals
         </Button>
@@ -34,7 +40,11 @@ export function QuoteDetailsForm() {
               placeholder="Enter style"
               className="flex-1 rounded border border-slate-300 px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm focus:border-blue-500 focus:outline-none"
             />
-            <Button variant="outline" size="sm" className="text-xs sm:text-sm flex-shrink-0">
+            <Button
+              variant="outline"
+              size="sm"
+              className="text-xs sm:text-sm flex-shrink-0"
+            >
               <Copy className="h-3 sm:h-4 w-3 sm:w-4" />
               <span className="hidden sm:inline ml-1">Copy</span>
             </Button>
@@ -132,7 +142,10 @@ export function QuoteDetailsForm() {
           defaultChecked
           className="h-3 sm:h-4 w-3 sm:w-4 rounded border-slate-300"
         />
-        <label htmlFor="duties" className="text-xs sm:text-sm font-medium text-slate-700">
+        <label
+          htmlFor="duties"
+          className="text-xs sm:text-sm font-medium text-slate-700"
+        >
           Include Duties
         </label>
       </div>

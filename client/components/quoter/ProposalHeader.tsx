@@ -1,7 +1,9 @@
 export function ProposalHeader() {
   return (
     <div className="rounded-lg border border-slate-200 bg-white p-3 sm:p-6">
-      <h3 className="mb-3 sm:mb-4 text-base sm:text-lg font-semibold text-slate-900">Metal Rates</h3>
+      <h3 className="mb-3 sm:mb-4 text-base sm:text-lg font-semibold text-slate-900">
+        Metal Rates
+      </h3>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
         <div>
           <label className="block text-xs font-semibold text-slate-600 mb-2">

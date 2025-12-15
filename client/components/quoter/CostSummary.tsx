@@ -44,7 +44,10 @@ export function CostSummary() {
         {/* Right Side - Pricing */}
         <div className="space-y-2 sm:space-y-3">
           {pricing.map((item, index) => (
-            <div key={index} className="flex justify-between items-center py-1 sm:py-2 text-xs sm:text-sm">
+            <div
+              key={index}
+              className="flex justify-between items-center py-1 sm:py-2 text-xs sm:text-sm"
+            >
               <span className="text-slate-700">{item.label}</span>
               <span className="font-semibold text-slate-900">{item.value}</span>
             </div>
