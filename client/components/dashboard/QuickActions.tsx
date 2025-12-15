@@ -49,11 +49,11 @@ const actions: QuickAction[] = [
 
 export function QuickActions() {
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-4">
-      <h3 className="mb-4 text-sm font-semibold text-slate-900">
+    <div className="rounded-lg border border-slate-200 bg-white p-3 sm:p-4">
+      <h3 className="mb-3 sm:mb-4 text-xs sm:text-sm font-semibold text-slate-900">
         Quick Actions
       </h3>
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2">
+      <div className="grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 sm:gap-2">
         {actions.map((action, index) => (
           <Button
             key={index}
@@ -64,11 +64,11 @@ export function QuickActions() {
                   ? "secondary"
                   : "outline"
             }
-            className="flex flex-col items-center justify-center h-auto py-3 px-2 gap-2"
+            className="flex flex-col items-center justify-center h-auto py-2 sm:py-3 px-1 sm:px-2 gap-1 sm:gap-2"
             title={action.tooltip}
           >
-            {action.icon}
-            <span className="text-xs font-medium text-center">
+            <span className="h-4 w-4 sm:h-5 sm:w-5">{action.icon}</span>
+            <span className="text-xs font-medium text-center leading-tight">
               {action.label}
             </span>
           </Button>
