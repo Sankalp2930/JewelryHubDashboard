@@ -41,22 +41,22 @@ export default function Quoter() {
         <ProposalHeader />
 
         {/* Quote Details Form */}
-        <div className="mt-8">
+        <div className="mt-4 sm:mt-8">
           <QuoteDetailsForm />
         </div>
 
         {/* Stone Details */}
-        <div className="mt-8">
+        <div className="mt-4 sm:mt-8">
           <StoneDetailsTable />
         </div>
 
         {/* Finding Details and Charges */}
-        <div className="mt-8">
+        <div className="mt-4 sm:mt-8">
           <FindingAndCharges />
         </div>
 
         {/* Cost Summary */}
-        <div className="mt-8">
+        <div className="mt-4 sm:mt-8">
           <CostSummary />
         </div>
 
