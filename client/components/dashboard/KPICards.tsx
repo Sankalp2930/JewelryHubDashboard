@@ -85,26 +85,26 @@ const iconColorMap = {
 
 export function KPICards() {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
       {kpiData.map((kpi, index) => (
         <div
           key={index}
           className={cn(
-            "rounded-lg border-2 p-4 transition-all hover:shadow-md",
+            "rounded-lg border-2 p-3 sm:p-4 transition-all hover:shadow-md",
             colorMap[kpi.color],
           )}
         >
-          <div className="flex items-start justify-between">
-            <div>
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
               <p className="text-xs font-semibold text-slate-600 mb-2">
                 {kpi.label}
               </p>
               <div className="flex items-baseline gap-1">
-                <span className="text-2xl font-bold text-slate-900">
+                <span className="text-xl sm:text-2xl font-bold text-slate-900">
                   {kpi.value}
                 </span>
                 {kpi.unit && (
-                  <span className="text-sm font-medium text-slate-600">
+                  <span className="text-xs sm:text-sm font-medium text-slate-600">
                     {kpi.unit}
                   </span>
                 )}
@@ -112,7 +112,7 @@ export function KPICards() {
             </div>
             <div
               className={cn(
-                "h-10 w-10 rounded-lg bg-white flex items-center justify-center",
+                "h-9 sm:h-10 w-9 sm:w-10 rounded-lg bg-white flex items-center justify-center flex-shrink-0",
                 iconColorMap[kpi.color],
               )}
             >
@@ -135,7 +135,7 @@ export function KPICards() {
                 {kpi.trend === "stable" && "→"}
               </span>
               <span>{kpi.trendValue}</span>
-              <span className="text-slate-500">this month</span>
+              <span className="text-slate-500 hidden sm:inline">this month</span>
             </div>
           )}
         </div>
