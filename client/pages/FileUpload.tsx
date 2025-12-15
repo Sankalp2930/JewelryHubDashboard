@@ -123,27 +123,27 @@ export default function FileUpload() {
         </div>
 
         {/* Action Buttons */}
-        <div className="mt-12 flex items-center justify-between rounded-lg border border-slate-200 bg-white p-6">
-          <div>
-            <h3 className="text-lg font-semibold text-slate-900">
+        <div className="mt-8 sm:mt-12 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4 rounded-lg border border-slate-200 bg-white p-3 sm:p-6">
+          <div className="min-w-0">
+            <h3 className="text-base sm:text-lg font-semibold text-slate-900">
               Ready to upload?
             </h3>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-0.5 sm:mt-1 text-xs sm:text-sm text-slate-600">
               All files have been selected and validated
             </p>
           </div>
-          <div className="flex items-center gap-3">
-            <Button variant="outline" onClick={() => navigate("/")}>
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 sm:flex-shrink-0">
+            <Button variant="outline" onClick={() => navigate("/")} className="text-xs sm:text-sm">
               Cancel
             </Button>
-            <Button className="bg-slate-900 hover:bg-slate-800">
+            <Button className="bg-slate-900 hover:bg-slate-800 text-xs sm:text-sm">
               Submit All Files
             </Button>
           </div>
         </div>
 
         {/* Footer */}
-        <div className="mt-12 text-center text-sm text-slate-500">
+        <div className="mt-8 sm:mt-12 text-center text-xs sm:text-sm text-slate-500">
           <p>
             Need help? Contact support or refer to the{" "}
             <button className="text-blue-600 hover:underline">
