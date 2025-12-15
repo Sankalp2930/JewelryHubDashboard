@@ -61,33 +61,35 @@ export default function Quoter() {
         </div>
 
         {/* Quote Actions */}
-        <div className="mt-8 rounded-lg border border-slate-200 bg-white p-6">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-2">
-              <Button variant="outline" size="sm">
-                <Copy className="h-4 w-4 mr-2" />
-                Copy Quote
+        <div className="mt-6 sm:mt-8 rounded-lg border border-slate-200 bg-white p-3 sm:p-6">
+          <div className="flex flex-col gap-3 sm:gap-4">
+            <div className="flex flex-wrap items-center gap-2">
+              <Button variant="outline" size="sm" className="text-xs sm:text-sm">
+                <Copy className="h-3 sm:h-4 w-3 sm:w-4 mr-1 sm:mr-2" />
+                <span className="hidden sm:inline">Copy Quote</span>
+                <span className="sm:hidden">Copy</span>
               </Button>
-              <Button variant="outline" size="sm">
+              <Button variant="outline" size="sm" className="text-xs sm:text-sm">
                 Variables
               </Button>
               <Button
                 variant="outline"
                 size="sm"
-                className="text-red-600 hover:text-red-700"
+                className="text-red-600 hover:text-red-700 text-xs sm:text-sm"
               >
-                <Trash2 className="h-4 w-4 mr-2" />
-                Remove
+                <Trash2 className="h-3 sm:h-4 w-3 sm:w-4 mr-1 sm:mr-2" />
+                <span className="hidden sm:inline">Remove</span>
+                <span className="sm:hidden">Delete</span>
               </Button>
             </div>
-            <div className="flex items-center gap-3">
-              <Button variant="outline" onClick={() => navigate("/")}>
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 sm:justify-end">
+              <Button variant="outline" onClick={() => navigate("/")} className="text-xs sm:text-sm">
                 Cancel
               </Button>
-              <Button className="bg-blue-600 hover:bg-blue-700">
+              <Button className="bg-blue-600 hover:bg-blue-700 text-xs sm:text-sm">
                 Add New Quote
               </Button>
-              <Button className="bg-cyan-500 hover:bg-cyan-600">
+              <Button className="bg-cyan-500 hover:bg-cyan-600 text-xs sm:text-sm">
                 Save Proposal
               </Button>
             </div>
