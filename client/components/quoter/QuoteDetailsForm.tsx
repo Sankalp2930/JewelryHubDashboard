@@ -3,11 +3,11 @@ import { Button } from "@/components/ui/button";
 
 export function QuoteDetailsForm() {
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-6">
-      <div className="flex items-center justify-between mb-6">
-        <h3 className="text-lg font-semibold text-slate-900">Quote Details</h3>
-        <Button variant="outline" size="sm">
-          <Eye className="h-4 w-4 mr-2" />
+    <div className="rounded-lg border border-slate-200 bg-white p-3 sm:p-6">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-4 mb-4 sm:mb-6">
+        <h3 className="text-base sm:text-lg font-semibold text-slate-900">Quote Details</h3>
+        <Button variant="outline" size="sm" className="text-xs sm:text-sm w-full sm:w-auto">
+          <Eye className="h-3 sm:h-4 w-3 sm:w-4 mr-1 sm:mr-2" />
           View Past Proposals
         </Button>
       </div>
