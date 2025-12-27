@@ -509,56 +509,58 @@ export default function ProductionPriority() {
 
         {/* Kanban View */}
         {viewMode === "kanban" && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
-            {Object.entries(statusCounts).map(([status, count]) => (
-              <div key={status} className="flex flex-col">
-                {/* Column Header */}
-                <div className="mb-3 sm:mb-4">
-                  <h3 className="font-semibold text-sm sm:text-base text-slate-900">
-                    {status}: {count}
-                  </h3>
-                </div>
+          <div className="overflow-x-auto -mx-3 sm:mx-0 px-3 sm:px-0">
+            <div className="grid grid-cols-8 gap-3 sm:gap-4 min-w-full">
+              {Object.entries(statusCounts).map(([status, count]) => (
+                <div key={status} className="flex flex-col flex-shrink-0 w-64 sm:w-80">
+                  {/* Column Header */}
+                  <div className="mb-3 sm:mb-4">
+                    <h3 className="font-semibold text-xs sm:text-sm text-slate-900 line-clamp-2">
+                      {status}: {count}
+                    </h3>
+                  </div>
 
-                {/* Cards Container */}
-                <div className="space-y-2 sm:space-y-3">
-                  {sampleOrders
-                    .filter((order) => order.status === status)
-                    .map((order) => (
-                      <div
-                        key={order.id}
-                        className={`rounded-lg border-2 p-3 sm:p-4 text-xs sm:text-sm ${statusColorMap[status]}`}
-                      >
-                        <div className="mb-2">
-                          <div className="font-semibold text-slate-900">
-                            {order.shipDate}
+                  {/* Cards Container */}
+                  <div className="space-y-2 sm:space-y-3 flex-1">
+                    {sampleOrders
+                      .filter((order) => order.status === status)
+                      .map((order) => (
+                        <div
+                          key={order.id}
+                          className={`rounded-lg border-2 p-2 sm:p-3 text-xs ${statusColorMap[status]}`}
+                        >
+                          <div className="mb-2">
+                            <div className="font-semibold text-slate-900 line-clamp-1">
+                              {order.shipDate}
+                            </div>
+                            <div className="text-slate-600 text-xs">
+                              SKU ID: {order.id}
+                            </div>
                           </div>
-                          <div className="text-slate-600 text-xs">
-                            SKU ID: {order.id}
+                          <div className="mb-2 pb-2 border-b border-current border-opacity-20">
+                            <div className="text-slate-600 line-clamp-1">
+                              PO: {order.poNo}
+                            </div>
+                            <div className="text-slate-600 line-clamp-1">
+                              {order.customer}
+                            </div>
+                          </div>
+                          <div className="space-y-1 text-xs">
+                            <div className="flex justify-between">
+                              <span className="text-slate-600">Qty:</span>
+                              <span className="font-medium">{order.qty}</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-slate-600">Priority:</span>
+                              <span className="font-medium">{order.priority}</span>
+                            </div>
                           </div>
                         </div>
-                        <div className="mb-2 pb-2 border-b border-current border-opacity-20">
-                          <div className="text-slate-600">
-                            PO: {order.poNo}
-                          </div>
-                          <div className="text-slate-600">
-                            {order.customer}
-                          </div>
-                        </div>
-                        <div className="space-y-1">
-                          <div className="flex justify-between">
-                            <span className="text-slate-600">Qty:</span>
-                            <span className="font-medium">{order.qty}</span>
-                          </div>
-                          <div className="flex justify-between">
-                            <span className="text-slate-600">Priority:</span>
-                            <span className="font-medium">{order.priority}</span>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
+                      ))}
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         )}
 
