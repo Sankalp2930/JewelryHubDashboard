@@ -9,6 +9,7 @@ import Index from "./pages/Index";
 import FileUpload from "./pages/FileUpload";
 import Quoter from "./pages/Quoter";
 import Catalog from "./pages/Catalog";
+import ProductionPriority from "./pages/ProductionPriority";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
