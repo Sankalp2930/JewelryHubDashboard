@@ -20,7 +20,15 @@ interface Order {
   rts: number;
   gm: number;
   custom: string;
-  status: "Not Initiated" | "Pending Diamonds" | "Pending Metal" | "In Progress" | "QC Complete" | "Being Shipped" | "Delivered" | "Hold";
+  status:
+    | "Not Initiated"
+    | "Pending Diamonds"
+    | "Pending Metal"
+    | "In Progress"
+    | "QC Complete"
+    | "Being Shipped"
+    | "Delivered"
+    | "Hold";
   priority: number;
   comment: string;
 }
@@ -203,8 +211,8 @@ const statusColorMap: Record<Order["status"], string> = {
   "In Progress": "bg-blue-50 border-blue-200",
   "QC Complete": "bg-green-50 border-green-200",
   "Being Shipped": "bg-purple-50 border-purple-200",
-  "Delivered": "bg-slate-50 border-slate-200",
-  "Hold": "bg-slate-100 border-slate-300",
+  Delivered: "bg-slate-50 border-slate-200",
+  Hold: "bg-slate-100 border-slate-300",
 };
 
 const statusBadgeMap: Record<Order["status"], string> = {
@@ -214,8 +222,8 @@ const statusBadgeMap: Record<Order["status"], string> = {
   "In Progress": "text-blue-700 bg-blue-100",
   "QC Complete": "text-green-700 bg-green-100",
   "Being Shipped": "text-purple-700 bg-purple-100",
-  "Delivered": "text-slate-700 bg-slate-100",
-  "Hold": "text-slate-700 bg-slate-200",
+  Delivered: "text-slate-700 bg-slate-100",
+  Hold: "text-slate-700 bg-slate-200",
 };
 
 export default function ProductionPriority() {
@@ -235,8 +243,8 @@ export default function ProductionPriority() {
       "In Progress": 0,
       "QC Complete": 0,
       "Being Shipped": 0,
-      "Delivered": 0,
-      "Hold": 0,
+      Delivered: 0,
+      Hold: 0,
     };
     sampleOrders.forEach((order) => {
       counts[order.status]++;
@@ -512,7 +520,10 @@ export default function ProductionPriority() {
           <div className="overflow-x-auto -mx-3 sm:mx-0 px-3 sm:px-0">
             <div className="grid grid-cols-8 gap-3 sm:gap-4 min-w-full">
               {Object.entries(statusCounts).map(([status, count]) => (
-                <div key={status} className="flex flex-col flex-shrink-0 w-64 sm:w-80">
+                <div
+                  key={status}
+                  className="flex flex-col flex-shrink-0 w-64 sm:w-80"
+                >
                   {/* Column Header */}
                   <div className="mb-3 sm:mb-4">
                     <h3 className="font-semibold text-xs sm:text-sm text-slate-900 line-clamp-2">
@@ -552,7 +563,9 @@ export default function ProductionPriority() {
                             </div>
                             <div className="flex justify-between">
                               <span className="text-slate-600">Priority:</span>
-                              <span className="font-medium">{order.priority}</span>
+                              <span className="font-medium">
+                                {order.priority}
+                              </span>
                             </div>
                           </div>
                         </div>

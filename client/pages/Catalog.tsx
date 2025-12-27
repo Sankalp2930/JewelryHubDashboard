@@ -18,7 +18,8 @@ const catalogProducts: Product[] = [
   {
     id: "1",
     name: "Classic Two-Tone Channel Set Bracelet",
-    description: "A sophisticated piece with two-tone gold and channel-set stones",
+    description:
+      "A sophisticated piece with two-tone gold and channel-set stones",
     price: 3949,
     image: "💍",
     category: "Bracelets",
@@ -103,7 +104,8 @@ export default function Catalog() {
       product.description.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesCategory =
       selectedCategory === "All" || product.category === selectedCategory;
-    const matchesPrice = product.price >= priceRange[0] && product.price <= priceRange[1];
+    const matchesPrice =
+      product.price >= priceRange[0] && product.price <= priceRange[1];
 
     return matchesSearch && matchesCategory && matchesPrice;
   });
@@ -184,7 +186,9 @@ export default function Catalog() {
                 max="10000"
                 step="500"
                 value={priceRange[1]}
-                onChange={(e) => setPriceRange([priceRange[0], parseInt(e.target.value)])}
+                onChange={(e) =>
+                  setPriceRange([priceRange[0], parseInt(e.target.value)])
+                }
                 className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer"
               />
             </div>
@@ -192,7 +196,8 @@ export default function Catalog() {
 
           {/* Results Count */}
           <div className="mt-4 text-xs sm:text-sm text-slate-600">
-            Showing {filteredProducts.length} of {catalogProducts.length} products
+            Showing {filteredProducts.length} of {catalogProducts.length}{" "}
+            products
           </div>
         </div>
 
