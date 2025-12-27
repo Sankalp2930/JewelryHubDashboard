@@ -94,6 +94,8 @@ export function WelcomeSection({
       navigate("/file-upload");
     } else if (title === "Quoter") {
       navigate("/quoter");
+    } else if (title === "Catalog") {
+      navigate("/catalog");
     }
   };
 
