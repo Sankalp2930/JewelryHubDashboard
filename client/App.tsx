@@ -24,6 +24,7 @@ export default function App() {
             <Route path="/" element={<Index />} />
             <Route path="/file-upload" element={<FileUpload />} />
             <Route path="/quoter" element={<Quoter />} />
+            <Route path="/catalog" element={<Catalog />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
