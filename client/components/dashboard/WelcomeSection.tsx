@@ -96,6 +96,8 @@ export function WelcomeSection({
       navigate("/quoter");
     } else if (title === "Catalog") {
       navigate("/catalog");
+    } else if (title === "Production Priority") {
+      navigate("/production-priority");
     }
   };
 
