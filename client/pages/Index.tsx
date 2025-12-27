@@ -23,11 +23,6 @@ export default function Index() {
           <KPICards />
         </section>
 
-        {/* Quick Actions */}
-        <section className="mt-4 sm:mt-8">
-          <QuickActions />
-        </section>
-
         {/* Two Column Layout for Main Content */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-8 mt-4 sm:mt-8">
           {/* Left Column: Inventory and Orders - Takes 2 cols on large screens */}
