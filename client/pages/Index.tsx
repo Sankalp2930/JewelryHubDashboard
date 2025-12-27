@@ -1,7 +1,6 @@
 import { DashboardHeader } from "@/components/dashboard/Header";
 import { WelcomeSection } from "@/components/dashboard/WelcomeSection";
 import { KPICards } from "@/components/dashboard/KPICards";
-import { QuickActions } from "@/components/dashboard/QuickActions";
 import { InventoryOverview } from "@/components/dashboard/InventoryOverview";
 import { OrdersOverview } from "@/components/dashboard/OrdersOverview";
 import { RecentActivities } from "@/components/dashboard/RecentActivities";
