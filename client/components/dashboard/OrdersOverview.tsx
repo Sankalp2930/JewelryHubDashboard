@@ -96,9 +96,9 @@ const priorityConfig = {
 
 export function OrdersOverview() {
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-3 sm:p-6">
+    <div className="gem-card p-4 sm:p-6">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-4 mb-4 sm:mb-6">
-        <h2 className="text-base sm:text-lg font-bold text-slate-900">
+        <h2 className="text-base sm:text-lg font-bold text-gem-ink">
           Recent Orders & Quotations
         </h2>
         <Button variant="outline" size="sm" className="text-xs sm:text-sm">
@@ -111,30 +111,30 @@ export function OrdersOverview() {
           <div
             key={order.id}
             className={cn(
-              "rounded-lg border border-slate-100 p-2.5 sm:p-4 hover:border-slate-300 transition-colors",
+              "rounded-lg border border-gem-border p-2.5 sm:p-4 hover:border-gem-accent/40 transition-colors",
               priorityConfig[order.priority],
             )}
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
               {/* Order Info */}
               <div>
-                <p className="text-xs text-slate-500 mb-1">Order ID</p>
-                <p className="text-xs sm:text-sm font-semibold text-slate-900 break-all">
+                <p className="text-xs text-gem-subtle mb-1">Order ID</p>
+                <p className="text-xs sm:text-sm font-semibold text-gem-ink break-all">
                   {order.id}
                 </p>
-                <p className="text-xs text-slate-600 mt-1 sm:mt-2 line-clamp-1">
+                <p className="text-xs text-gem-muted mt-1 sm:mt-2 line-clamp-1">
                   {order.customerName}
                 </p>
               </div>
 
               {/* Description & Type */}
               <div>
-                <p className="text-xs text-slate-500 mb-1">Details</p>
-                <p className="text-xs sm:text-sm font-medium text-slate-900 line-clamp-1">
+                <p className="text-xs text-gem-subtle mb-1">Details</p>
+                <p className="text-xs sm:text-sm font-medium text-gem-ink line-clamp-1">
                   {order.description}
                 </p>
                 <div className="mt-1.5 sm:mt-2 flex flex-wrap items-center gap-1">
-                  <span className="text-xs px-1.5 sm:px-2 py-0.5 sm:py-1 rounded bg-slate-50 text-slate-600 font-medium whitespace-nowrap">
+                  <span className="text-xs px-1.5 sm:px-2 py-0.5 sm:py-1 rounded bg-gem-bg text-gem-muted font-medium whitespace-nowrap">
                     {order.orderType}
                   </span>
                   <span
@@ -151,18 +151,18 @@ export function OrdersOverview() {
               {/* Value & Date */}
               <div className="space-y-1.5 sm:space-y-3">
                 <div>
-                  <p className="text-xs text-slate-500 mb-0.5 sm:mb-1 flex items-center gap-1">
+                  <p className="text-xs text-gem-subtle mb-0.5 sm:mb-1 flex items-center gap-1">
                     <DollarSign className="h-3 w-3" /> Value
                   </p>
-                  <p className="text-xs sm:text-sm font-semibold text-slate-900">
+                  <p className="gem-num text-xs sm:text-sm font-semibold text-gem-ink">
                     ${order.value.toLocaleString()}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-slate-500 mb-0.5 sm:mb-1 flex items-center gap-1">
+                  <p className="text-xs text-gem-subtle mb-0.5 sm:mb-1 flex items-center gap-1">
                     <Calendar className="h-3 w-3" /> Due Date
                   </p>
-                  <p className="text-xs font-medium text-slate-600">
+                  <p className="text-xs font-medium text-gem-muted">
                     {order.dueDate}
                   </p>
                 </div>

@@ -118,3 +118,16 @@
     white-space: pre;
   }
 }
+
+@layer components {
+  .gem-card {
+    @apply bg-white border border-gem-border rounded-xl shadow-[0_1px_2px_rgba(23,23,26,0.03)] transition-[box-shadow,transform] duration-200;
+  }
+  .gem-card:hover {
+    @apply shadow-[0_6px_20px_rgba(23,23,26,0.08)] -translate-y-px;
+  }
+  .gem-num {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+}

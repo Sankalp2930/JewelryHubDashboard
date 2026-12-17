@@ -102,12 +102,12 @@ export function WelcomeSection({
   };
 
   return (
-    <div className="rounded-lg border-2 border-slate-200 bg-white p-4 sm:p-6 md:p-8">
+    <div className="gem-card p-4 sm:p-6 md:p-8">
       <div className="text-center mb-6 sm:mb-8">
-        <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">
+        <h1 className="text-2xl sm:text-3xl font-bold text-gem-ink mb-2">
           Welcome, {userName} 👋
         </h1>
-        <p className="text-sm sm:text-base text-slate-600">
+        <p className="text-sm sm:text-base text-gem-muted">
           Here are your accessible sections:
         </p>
       </div>

@@ -98,8 +98,8 @@ const typeConfig = {
 
 export function RecentActivities() {
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-3 sm:p-6">
-      <h2 className="mb-4 sm:mb-6 text-base sm:text-lg font-bold text-slate-900">
+    <div className="gem-card p-4 sm:p-6">
+      <h2 className="mb-4 sm:mb-6 text-base sm:text-lg font-bold text-gem-ink">
         Recent Activities & Alerts
       </h2>
 
@@ -167,7 +167,7 @@ export function RecentActivities() {
 
       {/* Load More Link */}
       <div className="mt-4 sm:mt-6 text-center">
-        <button className="text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">
+        <button className="text-xs sm:text-sm font-medium text-gem-muted hover:text-gem-ink transition-colors">
           View all activities →
         </button>
       </div>
