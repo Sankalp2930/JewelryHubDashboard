@@ -86,9 +86,9 @@ const statusConfig = {
 
 export function InventoryOverview() {
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-3 sm:p-6">
+    <div className="gem-card p-4 sm:p-6">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-4 mb-4 sm:mb-6">
-        <h2 className="text-base sm:text-lg font-bold text-slate-900">
+        <h2 className="text-base sm:text-lg font-bold text-gem-ink">
           Inventory Status
         </h2>
         <Button variant="outline" size="sm" className="text-xs sm:text-sm">
@@ -100,19 +100,19 @@ export function InventoryOverview() {
         {inventoryItems.map((item) => (
           <div
             key={item.id}
-            className="rounded-lg border border-slate-100 p-2.5 sm:p-4 hover:border-slate-300 transition-colors"
+            className="rounded-lg border border-gem-border p-2.5 sm:p-4 hover:border-gem-accent/40 transition-colors"
           >
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-3 mb-2 sm:mb-3">
               <div className="flex-1 min-w-0">
                 <div className="flex flex-wrap items-center gap-1 sm:gap-2 mb-1">
-                  <h3 className="text-xs sm:text-sm font-semibold text-slate-900 line-clamp-2">
+                  <h3 className="text-xs sm:text-sm font-semibold text-gem-ink line-clamp-2">
                     {item.name}
                   </h3>
-                  <span className="text-xs px-1.5 sm:px-2 py-0.5 sm:py-1 rounded bg-slate-100 text-slate-600 font-medium whitespace-nowrap">
+                  <span className="text-xs px-1.5 sm:px-2 py-0.5 sm:py-1 rounded bg-gem-bg text-gem-muted font-medium whitespace-nowrap">
                     {item.type}
                   </span>
                 </div>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-gem-subtle">
                   Value: ${item.value.toLocaleString()} • {item.quantity}{" "}
                   {item.unit}
                 </p>
@@ -133,7 +133,7 @@ export function InventoryOverview() {
             </div>
 
             {/* Progress bar */}
-            <div className="mb-2 h-1.5 sm:h-2 rounded-full bg-slate-100 overflow-hidden">
+            <div className="mb-2 h-1.5 sm:h-2 rounded-full bg-gem-divider overflow-hidden">
               <div
                 className={cn(
                   "h-full transition-all",
@@ -146,7 +146,7 @@ export function InventoryOverview() {
             </div>
 
             {/* Trend indicator */}
-            <div className="flex items-center gap-1 text-xs text-slate-500">
+            <div className="flex items-center gap-1 text-xs text-gem-subtle">
               <TrendingDown className="h-3 w-3" />
               <span>
                 {item.trend > 0 ? "+" : ""}
