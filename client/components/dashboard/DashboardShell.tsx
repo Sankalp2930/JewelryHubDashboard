@@ -61,9 +61,9 @@ export function DashboardShell({
   const location = useLocation();
 
   return (
-    <div className="flex min-h-screen w-full bg-gem-bg font-sans text-gem-ink">
+    <div className="flex h-dvh w-full overflow-hidden bg-gem-bg font-sans text-gem-ink">
       {/* Sidebar */}
-      <aside className="hidden lg:flex w-[240px] flex-shrink-0 flex-col gap-7 bg-gem-sidebar p-5 text-[#E9E7E2]">
+      <aside className="hidden lg:flex w-[240px] flex-shrink-0 flex-col gap-7 overflow-y-auto bg-gem-sidebar p-5 text-[#E9E7E2]">
         <div className="flex items-center gap-2.5">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gem-accent text-sm font-bold text-gem-sidebar">
             G
@@ -159,7 +159,8 @@ export function DashboardShell({
           })}
         </nav>
 
-        <main className="flex flex-1 flex-col gap-6 p-6 sm:p-8">{children}</main>
+        {/* Only this area scrolls; the sidebar and header stay in place */}
+        <main className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-6 sm:p-8">{children}</main>
       </div>
     </div>
   );

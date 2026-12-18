@@ -1,5 +1,4 @@
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
-import { WelcomeSection } from "@/components/dashboard/WelcomeSection";
 import { KPICards } from "@/components/dashboard/KPICards";
 import { InventoryOverview } from "@/components/dashboard/InventoryOverview";
 import { OrdersOverview } from "@/components/dashboard/OrdersOverview";
@@ -10,8 +9,8 @@ export default function Index() {
 
   return (
     <DashboardShell
-      title={`Good afternoon, ${userName}`}
-      subtitle="Here's what's moving across the floor today."
+      title="Overview"
+      subtitle="Inventory, orders and production at a glance."
       userName={userName}
       unreadNotifications={3}
       headerRight={
@@ -23,9 +22,6 @@ export default function Index() {
         </div>
       }
     >
-      {/* Welcome Section - Only shown on first view or can be minimized */}
-      <WelcomeSection userName={userName} />
-
       {/* Key Performance Indicators */}
       <KPICards />
 
@@ -48,8 +44,7 @@ export default function Index() {
           {new Date().toLocaleTimeString([], {
             hour: "2-digit",
             minute: "2-digit",
-          })}{" "}
-          • All data is current as of this moment
+          })}
         </p>
       </div>
     </DashboardShell>
