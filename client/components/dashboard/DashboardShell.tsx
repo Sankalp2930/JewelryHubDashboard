@@ -67,12 +67,12 @@ export function DashboardShell({
   return (
     <div className="flex h-dvh w-full overflow-hidden bg-gem-bg font-sans text-gem-ink">
       {/* Sidebar */}
-      <aside className="hidden lg:flex w-[280px] flex-shrink-0 flex-col gap-6 overflow-y-auto border-r border-gem-divider bg-gem-sidebar p-4 text-gem-sidebartext">
+      <aside className="hidden lg:flex w-[280px] flex-shrink-0 flex-col gap-6 overflow-y-auto bg-gem-sidebar p-4 text-gem-sidebartext">
         <div className="flex items-center gap-2.5 px-2 pt-1">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gem-accent text-sm font-bold text-white">
             G
           </div>
-          <span className="font-display text-[17px] font-bold text-gem-ink">
+          <span className="font-display text-[17px] font-bold text-white">
             Gemstone Insights
           </span>
         </div>
@@ -87,8 +87,8 @@ export function DashboardShell({
                 className={cn(
                   "flex h-10 items-center gap-3 rounded-r-lg border-l-2 px-3 text-sm transition-colors",
                   active
-                    ? "border-gem-accent bg-gem-accent-soft font-semibold text-gem-accent"
-                    : "border-transparent font-normal text-gem-sidebartext hover:bg-gem-divider",
+                    ? "border-blue-500 bg-gem-accent/20 font-semibold text-white"
+                    : "border-transparent font-normal text-gem-sidebartext hover:bg-gem-sidebar-hover hover:text-white",
                 )}
               >
                 {item.icon}
@@ -98,17 +98,17 @@ export function DashboardShell({
           })}
         </nav>
 
-        <div className="mt-auto flex flex-col gap-2 border-t border-gem-divider pt-4">
-          <button className="flex h-10 items-center gap-3 rounded-lg px-3 text-sm text-gem-sidebartext transition-colors hover:bg-gem-divider">
+        <div className="mt-auto flex flex-col gap-2 border-t border-gem-sidebar-hover pt-4">
+          <button className="flex h-10 items-center gap-3 rounded-lg px-3 text-sm text-gem-sidebartext transition-colors hover:bg-gem-sidebar-hover hover:text-white">
             <Settings className="h-[18px] w-[18px]" />
             Settings
           </button>
           <div className="flex items-center gap-2.5 px-3 py-1">
-            <div className="flex h-[30px] w-[30px] flex-shrink-0 items-center justify-center rounded-full bg-gem-accent-soft text-xs font-semibold text-gem-accent">
+            <div className="flex h-[30px] w-[30px] flex-shrink-0 items-center justify-center rounded-full bg-gem-sidebar-hover text-xs font-semibold text-white">
               {userName.charAt(0).toUpperCase()}
             </div>
             <div className="min-w-0">
-              <div className="truncate text-[13px] font-semibold text-gem-ink">
+              <div className="truncate text-[13px] font-semibold text-white">
                 {userName}
               </div>
               <div className="text-[11px] text-gem-subtle">Operations</div>
@@ -131,7 +131,7 @@ export function DashboardShell({
           <div className="flex flex-wrap items-center gap-4">
             {headerRight}
             <div className="relative">
-              <Bell className="h-[19px] w-[19px] text-gem-sidebartext" />
+              <Bell className="h-[19px] w-[19px] text-gem-muted" />
               {unreadNotifications > 0 && (
                 <div className="absolute -right-1 -top-0.5 flex h-[15px] w-[15px] items-center justify-center rounded-full bg-gem-accent text-[9px] font-bold text-white">
                   {unreadNotifications}
