@@ -377,7 +377,7 @@ export default function ProductionPriority() {
               <table className="w-full text-xs sm:text-sm">
                 <thead>
                   <tr className="border-b border-slate-200 bg-slate-50 whitespace-nowrap">
-                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-slate-700">
+                    <th className="sticky left-0 z-10 bg-slate-50 px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-slate-700 shadow-[1px_0_0_#e2e8f0]">
                       Customer
                     </th>
                     <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-slate-700">
@@ -431,9 +431,9 @@ export default function ProductionPriority() {
                   {sampleOrders.map((order) => (
                     <tr
                       key={order.id}
-                      className="border-b border-slate-100 hover:bg-slate-50"
+                      className="group whitespace-nowrap border-b border-slate-100 hover:bg-slate-50"
                     >
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-slate-900">
+                      <td className="sticky left-0 bg-white px-3 sm:px-4 py-2 sm:py-3 font-medium text-slate-900 shadow-[1px_0_0_#e2e8f0] group-hover:bg-slate-50">
                         {order.customer}
                       </td>
                       <td className="px-3 sm:px-4 py-2 sm:py-3 text-slate-600">
@@ -482,7 +482,10 @@ export default function ProductionPriority() {
                       <td className="px-3 sm:px-4 py-2 sm:py-3 text-center font-semibold text-slate-900">
                         {order.priority}
                       </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-slate-600 max-w-xs truncate">
+                      <td
+                        className="px-3 sm:px-4 py-2 sm:py-3 text-slate-600 max-w-xs truncate"
+                        title={order.comment}
+                      >
                         {order.comment}
                       </td>
                     </tr>
