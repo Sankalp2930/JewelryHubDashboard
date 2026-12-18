@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import colors from "tailwindcss/colors";
 
 export default {
   darkMode: ["class"],
@@ -57,23 +58,33 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        // DocuForge palette (see DESIGN.md)
         gem: {
-          bg: "#F6F5F1",
+          bg: "#FAFAFA",
           surface: "#FFFFFF",
-          ink: "#1C1B1A",
-          muted: "#6B6862",
-          subtle: "#8A867E",
-          border: "#ECE9E2",
-          divider: "#F0EEE8",
-          sidebar: "#17171A",
-          sidebartext: "#C9C6C0",
-          accent: "#C8933E",
-          good: "#3F7A4F",
-          bad: "#A5493F",
-          warn: "#9A6A1F",
-          info: "#39588C",
-          violet: "#5B4A99",
+          ink: "#18181B",
+          muted: "#6B7280",
+          subtle: "#71717A",
+          border: "#E4E4E7",
+          divider: "#F4F4F5",
+          sidebar: "#FFFFFF",
+          sidebartext: "#52525B",
+          accent: "#2563EB",
+          "accent-hover": "#1D4ED8",
+          "accent-soft": "#EFF6FF",
+          good: "#16A34A",
+          bad: "#DC2626",
+          warn: "#CA8A04",
+          info: "#2563EB",
+          violet: "#7C3AED",
         },
+        // DocuForge neutrals are zinc, so the existing slate-* classes use zinc
+        slate: colors.zinc,
+      },
+      fontFamily: {
+        sans: ["Inter", "system-ui", "sans-serif"],
+        display: ['"Plus Jakarta Sans"', "Inter", "system-ui", "sans-serif"],
+        mono: ['"Fira Code"', "ui-monospace", "monospace"],
       },
       borderRadius: {
         lg: "var(--radius)",

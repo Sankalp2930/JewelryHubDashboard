@@ -21,8 +21,8 @@ interface KPIData {
   iconColor: string;
 }
 
-const GOOD = "#3F7A4F";
-const BAD = "#A5493F";
+const GOOD = "#16A34A";
+const BAD = "#DC2626";
 
 const kpiData: KPIData[] = [
   {
