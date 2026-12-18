@@ -137,6 +137,28 @@ export function DashboardShell({
           </div>
         </header>
 
+        {/* Page links for screens too narrow for the sidebar */}
+        <nav className="flex gap-1 overflow-x-auto border-b border-gem-border bg-white px-4 py-2 lg:hidden">
+          {navItems.map((item) => {
+            const active = location.pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                to={item.href}
+                className={cn(
+                  "flex flex-shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors",
+                  active
+                    ? "bg-gem-sidebar text-white font-semibold"
+                    : "text-gem-muted font-medium hover:bg-gem-bg",
+                )}
+              >
+                {item.icon}
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+
         <main className="flex flex-1 flex-col gap-6 p-6 sm:p-8">{children}</main>
       </div>
     </div>

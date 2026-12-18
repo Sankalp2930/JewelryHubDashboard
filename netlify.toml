@@ -5,7 +5,8 @@
 
 
 [functions]
-  external_node_modules = ["express"]
+  # Bundle express into the function; pnpm installs leave it out of the
+  # function zip when it is marked external.
   node_bundler = "esbuild"
   
 [[redirects]]

@@ -1,5 +1,5 @@
-import { ArrowLeft, Search, ChevronDown } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { Search, ChevronDown } from "lucide-react";
+import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
@@ -93,7 +93,6 @@ const catalogProducts: Product[] = [
 const categories = ["All", "Bracelets", "Rings", "Necklaces", "Earrings"];
 
 export default function Catalog() {
-  const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [priceRange, setPriceRange] = useState([0, 10000]);
@@ -111,32 +110,11 @@ export default function Catalog() {
   });
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      {/* Header */}
-      <div className="sticky top-0 z-40 border-b border-slate-200 bg-white shadow-sm">
-        <div className="flex items-center gap-2 sm:gap-4 px-3 sm:px-6 py-3 sm:py-4 max-w-7xl mx-auto">
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => navigate("/")}
-            title="Go back to dashboard"
-            className="hover:bg-slate-100 h-9 w-9 sm:h-10 sm:w-10"
-          >
-            <ArrowLeft className="h-4 sm:h-5 w-4 sm:w-5 text-slate-600" />
-          </Button>
-          <div className="flex-1 min-w-0">
-            <h1 className="text-lg sm:text-2xl font-bold text-slate-900 truncate">
-              Jewelry Catalog
-            </h1>
-            <p className="mt-0.5 sm:mt-1 text-xs sm:text-sm text-slate-600 line-clamp-1">
-              Browse and manage jewelry catalog and inventory
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Content */}
-      <main className="flex-1 p-3 sm:p-6 max-w-7xl mx-auto">
+    <DashboardShell
+      title="Jewelry catalog"
+      subtitle="Browse and manage jewelry catalog and inventory."
+    >
+      <div>
         {/* Search and Filters Section */}
         <div className="rounded-lg border border-slate-200 bg-white p-3 sm:p-6 mb-4 sm:mb-6">
           {/* Search Bar */}
@@ -273,19 +251,7 @@ export default function Catalog() {
             </div>
           )}
         </div>
-
-        {/* Back Button */}
-        <div className="mt-6 sm:mt-8">
-          <Button
-            variant="outline"
-            onClick={() => navigate("/")}
-            className="text-xs sm:text-sm"
-          >
-            <ArrowLeft className="h-4 w-4 mr-2" />
-            Back to Dashboard
-          </Button>
-        </div>
-      </main>
-    </div>
+      </div>
+    </DashboardShell>
   );
 }

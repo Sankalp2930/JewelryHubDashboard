@@ -1,5 +1,5 @@
-import { ArrowLeft, Upload } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import { Button } from "@/components/ui/button";
 import { FileUploadSection } from "@/components/file-upload/FileUploadSection";
 
@@ -65,33 +65,11 @@ export default function FileUpload() {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      {/* Header */}
-      <div className="sticky top-0 z-40 border-b border-slate-200 bg-white shadow-sm">
-        <div className="flex items-center gap-2 sm:gap-4 px-3 sm:px-6 py-3 sm:py-4 max-w-7xl mx-auto">
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => navigate("/")}
-            title="Go back to dashboard"
-            className="hover:bg-slate-100 h-9 w-9 sm:h-10 sm:w-10"
-          >
-            <ArrowLeft className="h-4 sm:h-5 w-4 sm:w-5 text-slate-600" />
-          </Button>
-          <div className="flex-1 min-w-0">
-            <h1 className="text-lg sm:text-2xl font-bold text-slate-900 flex items-center gap-1 sm:gap-2 truncate">
-              <Upload className="h-5 sm:h-6 w-5 sm:w-6 text-slate-600 flex-shrink-0" />
-              <span className="truncate">File Upload & Management</span>
-            </h1>
-            <p className="mt-0.5 sm:mt-1 text-xs sm:text-sm text-slate-600 line-clamp-1">
-              Merge and convert Excel files for inventory and order management
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Content */}
-      <main className="flex-1 p-3 sm:p-6 max-w-7xl mx-auto">
+    <DashboardShell
+      title="File upload"
+      subtitle="Merge and convert Excel files for inventory and order management."
+    >
+      <div>
         {/* Info Section */}
         <div className="mb-6 sm:mb-8 rounded-lg border border-blue-200 bg-blue-50 p-3 sm:p-6">
           <h2 className="text-base sm:text-lg font-semibold text-blue-900 mb-2">
@@ -155,7 +133,7 @@ export default function FileUpload() {
             </button>
           </p>
         </div>
-      </main>
-    </div>
+      </div>
+    </DashboardShell>
   );
 }
