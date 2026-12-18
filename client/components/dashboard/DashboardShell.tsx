@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import { ReactNode, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
   LayoutGrid,
@@ -8,6 +8,8 @@ import {
   Upload,
   Settings,
   Bell,
+  PanelLeftClose,
+  PanelLeftOpen,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -63,18 +65,52 @@ export function DashboardShell({
   children,
 }: DashboardShellProps) {
   const location = useLocation();
+  // Remember the sidebar state between pages and visits
+  const [collapsed, setCollapsed] = useState(
+    () => localStorage.getItem("sidebar-collapsed") === "true",
+  );
+  useEffect(() => {
+    localStorage.setItem("sidebar-collapsed", String(collapsed));
+  }, [collapsed]);
 
   return (
     <div className="flex h-dvh w-full overflow-hidden bg-gem-bg font-sans text-gem-ink">
-      {/* Sidebar */}
-      <aside className="hidden lg:flex w-[280px] flex-shrink-0 flex-col gap-6 overflow-y-auto bg-gem-sidebar p-4 text-gem-sidebartext">
-        <div className="flex items-center gap-2.5 px-2 pt-1">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gem-accent text-sm font-bold text-white">
-            G
+      {/* Sidebar: full width with labels, or collapsed to icons with small labels */}
+      <aside
+        className={cn(
+          "hidden lg:flex flex-shrink-0 flex-col gap-6 overflow-y-auto overflow-x-hidden bg-gem-sidebar py-4 text-gem-sidebartext transition-[width] duration-200",
+          collapsed ? "w-[88px] px-2" : "w-[280px] px-4",
+        )}
+      >
+        <div
+          className={cn(
+            "flex items-center pt-1",
+            collapsed ? "flex-col gap-3" : "justify-between gap-2.5 px-2",
+          )}
+        >
+          <div className="flex min-w-0 items-center gap-2.5">
+            <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-gem-accent text-sm font-bold text-white">
+              G
+            </div>
+            {!collapsed && (
+              <span className="truncate font-display text-[17px] font-bold text-white">
+                Gemstone Insights
+              </span>
+            )}
           </div>
-          <span className="font-display text-[17px] font-bold text-white">
-            Gemstone Insights
-          </span>
+          <button
+            type="button"
+            onClick={() => setCollapsed((c) => !c)}
+            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg text-gem-sidebartext transition-colors hover:bg-gem-sidebar-hover hover:text-white"
+          >
+            {collapsed ? (
+              <PanelLeftOpen className="h-[18px] w-[18px]" />
+            ) : (
+              <PanelLeftClose className="h-[18px] w-[18px]" />
+            )}
+          </button>
         </div>
 
         <nav className="flex flex-col gap-0.5">
@@ -84,35 +120,58 @@ export function DashboardShell({
               <Link
                 key={item.href}
                 to={item.href}
+                title={collapsed ? item.label : undefined}
                 className={cn(
-                  "flex h-10 items-center gap-3 rounded-r-lg border-l-2 px-3 text-sm transition-colors",
+                  "border-l-2 transition-colors",
+                  collapsed
+                    ? "flex flex-col items-center justify-center gap-1 rounded-r-lg px-1 py-2.5 text-[10px] leading-tight"
+                    : "flex h-10 items-center gap-3 rounded-r-lg px-3 text-sm",
                   active
                     ? "border-blue-500 bg-gem-accent/20 font-semibold text-white"
                     : "border-transparent font-normal text-gem-sidebartext hover:bg-gem-sidebar-hover hover:text-white",
                 )}
               >
                 {item.icon}
-                {item.label}
+                <span className={cn(collapsed && "text-center")}>
+                  {item.label}
+                </span>
               </Link>
             );
           })}
         </nav>
 
         <div className="mt-auto flex flex-col gap-2 border-t border-gem-sidebar-hover pt-4">
-          <button className="flex h-10 items-center gap-3 rounded-lg px-3 text-sm text-gem-sidebartext transition-colors hover:bg-gem-sidebar-hover hover:text-white">
+          <button
+            type="button"
+            title={collapsed ? "Settings" : undefined}
+            className={cn(
+              "rounded-lg text-gem-sidebartext transition-colors hover:bg-gem-sidebar-hover hover:text-white",
+              collapsed
+                ? "flex flex-col items-center gap-1 px-1 py-2.5 text-[10px]"
+                : "flex h-10 items-center gap-3 px-3 text-sm",
+            )}
+          >
             <Settings className="h-[18px] w-[18px]" />
             Settings
           </button>
-          <div className="flex items-center gap-2.5 px-3 py-1">
+          <div
+            className={cn(
+              "flex items-center gap-2.5 py-1",
+              collapsed ? "justify-center" : "px-3",
+            )}
+            title={collapsed ? userName : undefined}
+          >
             <div className="flex h-[30px] w-[30px] flex-shrink-0 items-center justify-center rounded-full bg-gem-sidebar-hover text-xs font-semibold text-white">
               {userName.charAt(0).toUpperCase()}
             </div>
-            <div className="min-w-0">
-              <div className="truncate text-[13px] font-semibold text-white">
-                {userName}
+            {!collapsed && (
+              <div className="min-w-0">
+                <div className="truncate text-[13px] font-semibold text-white">
+                  {userName}
+                </div>
+                <div className="text-[11px] text-gem-subtle">Operations</div>
               </div>
-              <div className="text-[11px] text-gem-subtle">Operations</div>
-            </div>
+            )}
           </div>
         </div>
       </aside>
