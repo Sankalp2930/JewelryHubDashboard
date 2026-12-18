@@ -1,6 +1,7 @@
-import { List, Grid3x3, ChevronDown } from "lucide-react";
+import { List, Grid3x3, ChevronDown, Search } from "lucide-react";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { useState } from "react";
 
 interface Order {
@@ -211,19 +212,112 @@ const statusBadgeMap: Record<Order["status"], string> = {
   "In Progress": "text-blue-700 bg-blue-100",
   "QC Complete": "text-green-700 bg-green-100",
   "Being Shipped": "text-purple-700 bg-purple-100",
-  Delivered: "text-slate-700 bg-slate-100",
-  Hold: "text-slate-700 bg-slate-200",
+  Delivered: "text-gem-ink bg-gem-divider",
+  Hold: "text-gem-ink bg-gem-border",
 };
+
+interface PillColor {
+  border: string;
+  bg: string;
+  text: string;
+  active: string;
+}
+
+const statusPillMap: Record<Order["status"], PillColor> = {
+  "Not Initiated": {
+    border: "border-red-200",
+    bg: "bg-red-50",
+    text: "text-red-700",
+    active: "bg-red-600",
+  },
+  "Pending Diamonds": {
+    border: "border-yellow-200",
+    bg: "bg-yellow-50",
+    text: "text-yellow-700",
+    active: "bg-yellow-500",
+  },
+  "Pending Metal": {
+    border: "border-orange-200",
+    bg: "bg-orange-50",
+    text: "text-orange-700",
+    active: "bg-orange-500",
+  },
+  "In Progress": {
+    border: "border-blue-200",
+    bg: "bg-blue-50",
+    text: "text-blue-700",
+    active: "bg-blue-600",
+  },
+  "QC Complete": {
+    border: "border-green-200",
+    bg: "bg-green-50",
+    text: "text-green-700",
+    active: "bg-green-600",
+  },
+  "Being Shipped": {
+    border: "border-purple-200",
+    bg: "bg-purple-50",
+    text: "text-purple-700",
+    active: "bg-purple-600",
+  },
+  Delivered: {
+    border: "border-gem-border",
+    bg: "bg-gem-divider",
+    text: "text-gem-ink",
+    active: "bg-gem-ink",
+  },
+  Hold: {
+    border: "border-gem-border",
+    bg: "bg-gem-border",
+    text: "text-gem-ink",
+    active: "bg-gem-muted",
+  },
+};
+
+const ALL = "All";
 
 export default function ProductionPriority() {
   const [viewMode, setViewMode] = useState<"list" | "kanban">("list");
-  const [selectedOrigin, setSelectedOrigin] = useState("All Origins");
-  const [selectedVendor, setSelectedVendor] = useState("All Vendors");
-  const [selectedPriority, setSelectedPriority] = useState("All Priority");
-  const [selectedOrders, setSelectedOrders] = useState("All Orders");
-  const [selectedStatus, setSelectedStatus] = useState("All Status");
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedCustomer, setSelectedCustomer] = useState(ALL);
+  const [selectedTeamNo, setSelectedTeamNo] = useState(ALL);
+  const [selectedItemId, setSelectedItemId] = useState(ALL);
+  const [selectedStatus, setSelectedStatus] = useState<Order["status"] | typeof ALL>(ALL);
+  const [selectedPriority, setSelectedPriority] = useState<number | typeof ALL>(ALL);
 
-  const getStatusCounts = () => {
+  const customers = Array.from(new Set(sampleOrders.map((o) => o.customer)));
+  const teamNos = Array.from(new Set(sampleOrders.map((o) => o.teamNo)));
+  const itemIds = Array.from(new Set(sampleOrders.map((o) => o.itemId)));
+  const statuses = Array.from(new Set(sampleOrders.map((o) => o.status)));
+  const priorities = Array.from(
+    new Set(sampleOrders.map((o) => o.priority)),
+  ).sort((a, b) => a - b);
+
+  const matchesSearch = (o: Order) => {
+    const term = searchTerm.trim().toLowerCase();
+    if (!term) return true;
+    return [
+      o.customer,
+      o.teamNo,
+      o.vpo,
+      o.poNo,
+      o.shipDate,
+      o.itemId,
+      o.comment,
+    ].some((field) => field.toLowerCase().includes(term));
+  };
+
+  const filteredOrders = sampleOrders
+    .filter(matchesSearch)
+    .filter((o) => selectedCustomer === ALL || o.customer === selectedCustomer)
+    .filter((o) => selectedTeamNo === ALL || o.teamNo === selectedTeamNo)
+    .filter((o) => selectedItemId === ALL || o.itemId === selectedItemId)
+    .filter((o) => selectedStatus === ALL || o.status === selectedStatus)
+    .filter((o) => selectedPriority === ALL || o.priority === selectedPriority)
+    // P1 is the most urgent, so sort ascending by priority number
+    .sort((a, b) => a.priority - b.priority);
+
+  const countByStatus = (orders: Order[]) => {
     const counts: Record<Order["status"], number> = {
       "Not Initiated": 0,
       "Pending Diamonds": 0,
@@ -234,13 +328,24 @@ export default function ProductionPriority() {
       Delivered: 0,
       Hold: 0,
     };
-    sampleOrders.forEach((order) => {
+    orders.forEach((order) => {
       counts[order.status]++;
     });
     return counts;
   };
 
-  const statusCounts = getStatusCounts();
+  const statusCounts = countByStatus(filteredOrders);
+  // Pills count against every order matching the non-status filters, so the
+  // numbers stay meaningful no matter which status pill is active.
+  const pillCounts = countByStatus(
+    sampleOrders
+      .filter(matchesSearch)
+      .filter((o) => selectedCustomer === ALL || o.customer === selectedCustomer)
+      .filter((o) => selectedTeamNo === ALL || o.teamNo === selectedTeamNo)
+      .filter((o) => selectedItemId === ALL || o.itemId === selectedItemId)
+      .filter((o) => selectedPriority === ALL || o.priority === selectedPriority),
+  );
+  const pillTotal = Object.values(pillCounts).reduce((a, b) => a + b, 0);
 
   return (
     <DashboardShell
@@ -249,230 +354,310 @@ export default function ProductionPriority() {
     >
       <div>
         {/* Filters Section */}
-        <div className="rounded-lg border border-slate-200 bg-white p-3 sm:p-6 mb-4 sm:mb-6">
+        <div className="gem-card p-3 sm:p-6 mb-4 sm:mb-6">
           {/* Filter Dropdowns */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 mb-4">
             <div>
-              <label className="block text-xs sm:text-sm font-medium text-slate-700 mb-1">
-                Origins
+              <label className="block text-xs sm:text-sm font-medium text-gem-ink mb-1">
+                Search
               </label>
               <div className="relative">
-                <select
-                  value={selectedOrigin}
-                  onChange={(e) => setSelectedOrigin(e.target.value)}
-                  className="w-full h-8 sm:h-9 px-3 border border-slate-300 rounded-md text-xs sm:text-sm bg-white appearance-none cursor-pointer hover:border-slate-400"
-                >
-                  <option>All Origins</option>
-                </select>
-                <ChevronDown className="absolute right-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none" />
+                <Search className="absolute left-2.5 top-1/2 transform -translate-y-1/2 h-3.5 w-3.5 text-gem-subtle" />
+                <Input
+                  placeholder="Search orders…"
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="pl-8 h-8 sm:h-9 text-xs sm:text-sm border-gem-border"
+                />
               </div>
-              <p className="text-xs text-slate-500 mt-1">Filter by Team No</p>
             </div>
 
             <div>
-              <label className="block text-xs sm:text-sm font-medium text-slate-700 mb-1">
-                Vendors
+              <label className="block text-xs sm:text-sm font-medium text-gem-ink mb-1">
+                Customer
               </label>
               <div className="relative">
                 <select
-                  value={selectedVendor}
-                  onChange={(e) => setSelectedVendor(e.target.value)}
-                  className="w-full h-8 sm:h-9 px-3 border border-slate-300 rounded-md text-xs sm:text-sm bg-white appearance-none cursor-pointer hover:border-slate-400"
+                  value={selectedCustomer}
+                  onChange={(e) => setSelectedCustomer(e.target.value)}
+                  className="w-full h-8 sm:h-9 px-3 border border-gem-border rounded-md text-xs sm:text-sm bg-white appearance-none cursor-pointer hover:border-gem-accent/50"
                 >
-                  <option>All Vendors</option>
+                  <option value={ALL}>All Customers</option>
+                  {customers.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
                 </select>
-                <ChevronDown className="absolute right-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none" />
+                <ChevronDown className="absolute right-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gem-subtle pointer-events-none" />
               </div>
-              <p className="text-xs text-slate-500 mt-1">Filter by Item ID</p>
             </div>
 
             <div>
-              <label className="block text-xs sm:text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-xs sm:text-sm font-medium text-gem-ink mb-1">
+                Team No
+              </label>
+              <div className="relative">
+                <select
+                  value={selectedTeamNo}
+                  onChange={(e) => setSelectedTeamNo(e.target.value)}
+                  className="w-full h-8 sm:h-9 px-3 border border-gem-border rounded-md text-xs sm:text-sm bg-white appearance-none cursor-pointer hover:border-gem-accent/50"
+                >
+                  <option value={ALL}>All Team Nos</option>
+                  {teamNos.map((t) => (
+                    <option key={t} value={t}>
+                      {t}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="absolute right-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gem-subtle pointer-events-none" />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs sm:text-sm font-medium text-gem-ink mb-1">
+                Item ID
+              </label>
+              <div className="relative">
+                <select
+                  value={selectedItemId}
+                  onChange={(e) => setSelectedItemId(e.target.value)}
+                  className="w-full h-8 sm:h-9 px-3 border border-gem-border rounded-md text-xs sm:text-sm bg-white appearance-none cursor-pointer hover:border-gem-accent/50"
+                >
+                  <option value={ALL}>All Item IDs</option>
+                  {itemIds.map((i) => (
+                    <option key={i} value={i}>
+                      {i}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="absolute right-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gem-subtle pointer-events-none" />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs sm:text-sm font-medium text-gem-ink mb-1">
                 Priority
               </label>
               <div className="relative">
                 <select
                   value={selectedPriority}
-                  onChange={(e) => setSelectedPriority(e.target.value)}
-                  className="w-full h-8 sm:h-9 px-3 border border-slate-300 rounded-md text-xs sm:text-sm bg-white appearance-none cursor-pointer hover:border-slate-400"
+                  onChange={(e) =>
+                    setSelectedPriority(
+                      e.target.value === ALL ? ALL : Number(e.target.value),
+                    )
+                  }
+                  className="w-full h-8 sm:h-9 px-3 border border-gem-border rounded-md text-xs sm:text-sm bg-white appearance-none cursor-pointer hover:border-gem-accent/50"
                 >
-                  <option>All Priority</option>
+                  <option value={ALL}>All Priorities</option>
+                  {priorities.map((p) => (
+                    <option key={p} value={p}>
+                      P{p}
+                    </option>
+                  ))}
                 </select>
-                <ChevronDown className="absolute right-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none" />
-              </div>
-              <p className="text-xs text-slate-500 mt-1">Filter by Customer</p>
-            </div>
-
-            <div>
-              <label className="block text-xs sm:text-sm font-medium text-slate-700 mb-1">
-                Orders
-              </label>
-              <div className="relative">
-                <select
-                  value={selectedOrders}
-                  onChange={(e) => setSelectedOrders(e.target.value)}
-                  className="w-full h-8 sm:h-9 px-3 border border-slate-300 rounded-md text-xs sm:text-sm bg-white appearance-none cursor-pointer hover:border-slate-400"
-                >
-                  <option>All Orders</option>
-                </select>
-                <ChevronDown className="absolute right-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none" />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs sm:text-sm font-medium text-slate-700 mb-1">
-                Status
-              </label>
-              <div className="relative">
-                <select
-                  value={selectedStatus}
-                  onChange={(e) => setSelectedStatus(e.target.value)}
-                  className="w-full h-8 sm:h-9 px-3 border border-slate-300 rounded-md text-xs sm:text-sm bg-white appearance-none cursor-pointer hover:border-slate-400"
-                >
-                  <option>All Status</option>
-                </select>
-                <ChevronDown className="absolute right-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none" />
+                <ChevronDown className="absolute right-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gem-subtle pointer-events-none" />
               </div>
             </div>
           </div>
 
+          {/* Status Pills */}
+          <div className="flex flex-wrap gap-1.5 mb-4">
+            <button
+              onClick={() => setSelectedStatus(ALL)}
+              className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
+                selectedStatus === ALL
+                  ? "border-transparent bg-gem-sidebar text-white"
+                  : "border-gem-border bg-white text-gem-ink hover:border-gem-accent/50"
+              }`}
+            >
+              All
+              <span
+                className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${
+                  selectedStatus === ALL
+                    ? "bg-white/20 text-white"
+                    : "bg-gem-bg text-gem-muted"
+                }`}
+              >
+                {pillTotal}
+              </span>
+            </button>
+            {statuses.map((status) => {
+              const colors = statusPillMap[status];
+              const isActive = selectedStatus === status;
+              return (
+                <button
+                  key={status}
+                  onClick={() => setSelectedStatus(status)}
+                  className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
+                    isActive
+                      ? `border-transparent ${colors.active} text-white`
+                      : `${colors.border} ${colors.bg} ${colors.text} hover:brightness-95`
+                  }`}
+                >
+                  {status}
+                  <span
+                    className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${
+                      isActive ? "bg-white/20 text-white" : "bg-white/60"
+                    }`}
+                  >
+                    {pillCounts[status]}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
           {/* View Toggle */}
-          <div className="flex gap-2 pt-3 sm:pt-4 border-t border-slate-200">
-            <Button
-              onClick={() => setViewMode("list")}
-              variant={viewMode === "list" ? "default" : "outline"}
-              size="sm"
-              className="text-xs sm:text-sm"
-            >
-              <List className="h-3 sm:h-4 w-3 sm:w-4 mr-1 sm:mr-2" />
-              Table View
-            </Button>
-            <Button
-              onClick={() => setViewMode("kanban")}
-              variant={viewMode === "kanban" ? "default" : "outline"}
-              size="sm"
-              className="text-xs sm:text-sm"
-            >
-              <Grid3x3 className="h-3 sm:h-4 w-3 sm:w-4 mr-1 sm:mr-2" />
-              Kanban View
-            </Button>
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-3 sm:pt-4 border-t border-gem-border">
+            <div className="flex gap-2">
+              <Button
+                onClick={() => setViewMode("list")}
+                variant={viewMode === "list" ? "default" : "outline"}
+                size="sm"
+                className="text-xs sm:text-sm"
+              >
+                <List className="h-3 sm:h-4 w-3 sm:w-4 mr-1 sm:mr-2" />
+                Table View
+              </Button>
+              <Button
+                onClick={() => setViewMode("kanban")}
+                variant={viewMode === "kanban" ? "default" : "outline"}
+                size="sm"
+                className="text-xs sm:text-sm"
+              >
+                <Grid3x3 className="h-3 sm:h-4 w-3 sm:w-4 mr-1 sm:mr-2" />
+                Kanban View
+              </Button>
+            </div>
+            <span className="text-xs text-gem-subtle">
+              Showing {filteredOrders.length} of {sampleOrders.length} orders
+              · sorted by priority
+            </span>
           </div>
         </div>
 
         {/* List View */}
-        {viewMode === "list" && (
-          <div className="rounded-lg border border-slate-200 bg-white overflow-hidden">
+        {viewMode === "list" && filteredOrders.length === 0 && (
+          <div className="rounded-lg border border-gem-border bg-white p-12 text-center">
+            <p className="text-gem-muted text-sm">
+              No orders match the selected filters.
+            </p>
+          </div>
+        )}
+        {viewMode === "list" && filteredOrders.length > 0 && (
+          <div className="rounded-lg border border-gem-border bg-white overflow-hidden">
             <div className="overflow-x-auto -mx-3 sm:mx-0 px-3 sm:px-0">
               <table className="w-full text-xs sm:text-sm">
                 <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50 whitespace-nowrap">
-                    <th className="sticky left-0 z-10 bg-slate-50 px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-slate-700 shadow-[1px_0_0_#e2e8f0]">
-                      Customer
-                    </th>
-                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-slate-700">
-                      Team No
-                    </th>
-                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-slate-700">
-                      Date
-                    </th>
-                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-slate-700">
-                      VPO
-                    </th>
-                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-slate-700">
-                      PO No
-                    </th>
-                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-slate-700">
-                      Ship t
-                    </th>
-                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-slate-700">
-                      ItemID
-                    </th>
-                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-center font-semibold text-slate-700">
-                      VD
-                    </th>
-                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-center font-semibold text-slate-700">
-                      Qty
-                    </th>
-                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-center font-semibold text-slate-700">
-                      PO
-                    </th>
-                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-center font-semibold text-slate-700">
-                      WE
-                    </th>
-                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-center font-semibold text-slate-700">
-                      CWTE
-                    </th>
-                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-center font-semibold text-slate-700">
-                      RTS
-                    </th>
-                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-slate-700">
+                  <tr className="border-b border-gem-border bg-gem-sidebar whitespace-nowrap">
+                    <th className="sticky left-0 z-10 bg-gem-sidebar px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-white shadow-[1px_0_0_rgba(255,255,255,0.08)]">
                       Status
                     </th>
-                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-center font-semibold text-slate-700">
+                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-white">
+                      Customer
+                    </th>
+                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-white">
+                      Team No
+                    </th>
+                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-white">
+                      Date
+                    </th>
+                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-white">
+                      VPO
+                    </th>
+                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-white">
+                      PO No
+                    </th>
+                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-white">
+                      Style No
+                    </th>
+                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-white">
+                      ItemID
+                    </th>
+                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-center font-semibold text-white">
+                      VD
+                    </th>
+                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-center font-semibold text-white">
+                      Qty
+                    </th>
+                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-center font-semibold text-white">
+                      PO
+                    </th>
+                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-center font-semibold text-white">
+                      WE
+                    </th>
+                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-center font-semibold text-white">
+                      CWTE
+                    </th>
+                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-center font-semibold text-white">
+                      RTS
+                    </th>
+                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-center font-semibold text-white">
                       Priority
                     </th>
-                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-slate-700">
+                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-white">
                       Comment
                     </th>
                   </tr>
                 </thead>
                 <tbody>
-                  {sampleOrders.map((order) => (
+                  {filteredOrders.map((order) => (
                     <tr
                       key={order.id}
-                      className="group whitespace-nowrap border-b border-slate-100 hover:bg-slate-50"
+                      className="group whitespace-nowrap border-b border-gem-divider hover:bg-gem-bg"
                     >
-                      <td className="sticky left-0 bg-white px-3 sm:px-4 py-2 sm:py-3 font-medium text-slate-900 shadow-[1px_0_0_#e2e8f0] group-hover:bg-slate-50">
-                        {order.customer}
-                      </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-slate-600">
-                        {order.teamNo}
-                      </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-slate-600">
-                        {order.date}
-                      </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-slate-600">
-                        {order.vpo}
-                      </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-slate-600">
-                        {order.poNo}
-                      </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-slate-600">
-                        {order.shipDate}
-                      </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-slate-600">
-                        {order.itemId}
-                      </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-center text-slate-600">
-                        {order.vd}
-                      </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-center text-slate-600">
-                        {order.qty}
-                      </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-center text-slate-600">
-                        {order.po}
-                      </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-center text-slate-600">
-                        {order.we}
-                      </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-center text-slate-600">
-                        {order.cwte}
-                      </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-center text-slate-600">
-                        {order.rts}
-                      </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3">
+                      <td className="sticky left-0 bg-white px-3 sm:px-4 py-2 sm:py-3 shadow-[1px_0_0_#ECE9E2] group-hover:bg-gem-bg">
                         <span
                           className={`inline-block px-2 py-1 rounded text-xs font-medium ${statusBadgeMap[order.status]}`}
                         >
                           {order.status}
                         </span>
                       </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-center font-semibold text-slate-900">
+                      <td className="px-3 sm:px-4 py-2 sm:py-3 font-medium text-gem-ink">
+                        {order.customer}
+                      </td>
+                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-gem-muted">
+                        {order.teamNo}
+                      </td>
+                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-gem-muted">
+                        {order.date}
+                      </td>
+                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-gem-muted">
+                        {order.vpo}
+                      </td>
+                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-gem-muted">
+                        {order.poNo}
+                      </td>
+                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-gem-muted">
+                        {order.shipDate}
+                      </td>
+                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-gem-muted">
+                        {order.itemId}
+                      </td>
+                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-center text-gem-muted">
+                        {order.vd}
+                      </td>
+                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-center text-gem-muted">
+                        {order.qty}
+                      </td>
+                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-center text-gem-muted">
+                        {order.po}
+                      </td>
+                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-center text-gem-muted">
+                        {order.we}
+                      </td>
+                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-center text-gem-muted">
+                        {order.cwte}
+                      </td>
+                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-center text-gem-muted">
+                        {order.rts}
+                      </td>
+                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-center font-semibold text-gem-ink">
                         {order.priority}
                       </td>
                       <td
-                        className="px-3 sm:px-4 py-2 sm:py-3 text-slate-600 max-w-xs truncate"
+                        className="px-3 sm:px-4 py-2 sm:py-3 text-gem-muted max-w-xs truncate"
                         title={order.comment}
                       >
                         {order.comment}
@@ -490,7 +675,7 @@ export default function ProductionPriority() {
           <div className="overflow-x-auto pb-2">
             <div className="flex items-start gap-4">
               {Object.entries(statusCounts).map(([status, count]) => {
-                const orders = sampleOrders.filter(
+                const orders = filteredOrders.filter(
                   (order) => order.status === status,
                 );
                 return (

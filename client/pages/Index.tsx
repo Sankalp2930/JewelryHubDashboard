@@ -1,5 +1,6 @@
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import { KPICards } from "@/components/dashboard/KPICards";
+import { QuickActions } from "@/components/dashboard/QuickActions";
 import { InventoryOverview } from "@/components/dashboard/InventoryOverview";
 import { OrdersOverview } from "@/components/dashboard/OrdersOverview";
 import { RecentActivities } from "@/components/dashboard/RecentActivities";
@@ -24,6 +25,9 @@ export default function Index() {
     >
       {/* Key Performance Indicators */}
       <KPICards />
+
+      {/* Quick Actions */}
+      <QuickActions />
 
       {/* Two Column Layout for Main Content */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">

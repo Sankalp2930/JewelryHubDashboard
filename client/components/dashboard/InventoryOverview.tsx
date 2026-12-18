@@ -1,4 +1,4 @@
-import { AlertTriangle, TrendingDown } from "lucide-react";
+import { AlertTriangle, TrendingDown, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -10,6 +10,7 @@ interface InventoryItem {
   unit: string;
   value: number;
   status: "healthy" | "low" | "critical";
+  stockPercent: number;
   trend: number;
 }
 
@@ -22,6 +23,7 @@ const inventoryItems: InventoryItem[] = [
     unit: "pieces",
     value: 450000,
     status: "healthy",
+    stockPercent: 82,
     trend: 5,
   },
   {
@@ -32,6 +34,7 @@ const inventoryItems: InventoryItem[] = [
     unit: "grams",
     value: 7200,
     status: "healthy",
+    stockPercent: 88,
     trend: -3,
   },
   {
@@ -42,6 +45,7 @@ const inventoryItems: InventoryItem[] = [
     unit: "pieces",
     value: 32000,
     status: "low",
+    stockPercent: 34,
     trend: -5,
   },
   {
@@ -52,6 +56,7 @@ const inventoryItems: InventoryItem[] = [
     unit: "pieces",
     value: 85000,
     status: "critical",
+    stockPercent: 12,
     trend: -8,
   },
   {
@@ -62,6 +67,7 @@ const inventoryItems: InventoryItem[] = [
     unit: "pieces",
     value: 55000,
     status: "healthy",
+    stockPercent: 76,
     trend: 2,
   },
 ];
@@ -139,15 +145,17 @@ export function InventoryOverview() {
                   "h-full transition-all",
                   statusConfig[item.status].bar,
                 )}
-                style={{
-                  width: `${Math.min((item.quantity / 100) * 100, 100)}%`,
-                }}
+                style={{ width: `${item.stockPercent}%` }}
               />
             </div>
 
             {/* Trend indicator */}
             <div className="flex items-center gap-1 text-xs text-gem-subtle">
-              <TrendingDown className="h-3 w-3" />
+              {item.trend > 0 ? (
+                <TrendingUp className="h-3 w-3" />
+              ) : (
+                <TrendingDown className="h-3 w-3" />
+              )}
               <span>
                 {item.trend > 0 ? "+" : ""}
                 {item.trend} units this month

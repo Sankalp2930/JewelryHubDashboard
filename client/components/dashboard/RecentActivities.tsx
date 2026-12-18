@@ -98,66 +98,60 @@ const typeConfig = {
 
 export function RecentActivities() {
   return (
-    <div className="gem-card p-4 sm:p-6">
-      <h2 className="mb-4 sm:mb-6 text-base sm:text-lg font-bold text-gem-ink">
+    <div className="gem-card p-3 sm:p-4">
+      <h2 className="mb-2.5 sm:mb-3 text-sm sm:text-base font-bold text-gem-ink">
         Recent Activities & Alerts
       </h2>
 
-      <div className="space-y-2 sm:space-y-3">
+      <div className="space-y-1.5">
         {activities.map((activity) => {
           const config = typeConfig[activity.type];
           return (
             <div
               key={activity.id}
               className={cn(
-                "rounded-lg border p-2.5 sm:p-4 transition-colors hover:shadow-sm",
+                "rounded-md border px-2 py-1.5 transition-colors hover:shadow-sm",
                 config.container,
               )}
             >
-              <div className="flex items-start gap-2 sm:gap-4">
+              <div className="flex items-start gap-2">
                 {/* Icon */}
-                <div
-                  className={cn("flex-shrink-0 mt-0.5 sm:mt-1", config.icon)}
-                >
-                  <span className="block h-4 w-4 sm:h-5 sm:w-5">
-                    {activity.icon}
-                  </span>
+                <div className={cn("flex-shrink-0 mt-0.5", config.icon)}>
+                  <span className="block h-3.5 w-3.5">{activity.icon}</span>
                 </div>
 
                 {/* Content */}
                 <div className="flex-1 min-w-0">
-                  <div className="flex flex-col gap-1">
+                  <div className="flex items-center justify-between gap-2">
                     <h3
                       className={cn(
-                        "text-xs sm:text-sm font-semibold",
+                        "text-[11px] sm:text-xs font-semibold truncate",
                         config.title,
                       )}
                     >
                       {activity.title}
                       {activity.actionRequired && (
-                        <span className="ml-2 inline-block h-1.5 w-1.5 rounded-full bg-red-500" />
+                        <span className="ml-1.5 inline-block h-1.5 w-1.5 rounded-full bg-red-500" />
                       )}
                     </h3>
-                    <p
-                      className={cn(
-                        "text-xs leading-relaxed line-clamp-2",
-                        config.desc,
-                      )}
-                    >
-                      {activity.description}
-                    </p>
-
-                    {/* Time */}
                     <div
                       className={cn(
-                        "flex-shrink-0 text-xs font-medium flex items-center gap-1 whitespace-nowrap mt-1 sm:mt-0",
+                        "flex-shrink-0 text-[10px] font-medium flex items-center gap-1 whitespace-nowrap",
                         config.time,
                       )}
                     >
-                      <Clock className="h-3 w-3" />
+                      <Clock className="h-2.5 w-2.5" />
                       {activity.timestamp}
                     </div>
                   </div>
+                  <p
+                    className={cn(
+                      "text-[11px] leading-snug line-clamp-1",
+                      config.desc,
+                    )}
+                  >
+                    {activity.description}
+                  </p>
                 </div>
               </div>
             </div>
@@ -166,8 +160,8 @@ export function RecentActivities() {
       </div>
 
       {/* Load More Link */}
-      <div className="mt-4 sm:mt-6 text-center">
-        <button className="text-xs sm:text-sm font-medium text-gem-muted hover:text-gem-ink transition-colors">
+      <div className="mt-2.5 sm:mt-3 text-center">
+        <button className="text-xs font-medium text-gem-muted hover:text-gem-ink transition-colors">
           View all activities →
         </button>
       </div>

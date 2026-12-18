@@ -35,7 +35,7 @@ const navItems: NavItem[] = [
     icon: <MessageSquare className="h-[18px] w-[18px]" />,
   },
   {
-    label: "File Upload",
+    label: "File Sync",
     href: "/file-upload",
     icon: <Upload className="h-[18px] w-[18px]" />,
   },

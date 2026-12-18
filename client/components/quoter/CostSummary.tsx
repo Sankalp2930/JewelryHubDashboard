@@ -16,8 +16,8 @@ export function CostSummary() {
   ];
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-3 sm:p-6">
-      <h3 className="mb-4 sm:mb-6 text-base sm:text-lg font-semibold text-slate-900">
+    <div className="rounded-lg border border-gem-border bg-white p-3 sm:p-6">
+      <h3 className="mb-4 sm:mb-6 text-base sm:text-lg font-semibold text-gem-ink">
         Cost Summary
       </h3>
 
@@ -29,8 +29,8 @@ export function CostSummary() {
               key={index}
               className={`flex justify-between items-center py-1 sm:py-2 text-xs sm:text-sm ${
                 cost.highlight
-                  ? "border-t-2 border-slate-300 pt-2 sm:pt-4 font-semibold text-slate-900"
-                  : "text-slate-700"
+                  ? "border-t-2 border-gem-border pt-2 sm:pt-4 font-semibold text-gem-ink"
+                  : "text-gem-ink"
               }`}
             >
               <span>{cost.label}</span>
@@ -48,8 +48,8 @@ export function CostSummary() {
               key={index}
               className="flex justify-between items-center py-1 sm:py-2 text-xs sm:text-sm"
             >
-              <span className="text-slate-700">{item.label}</span>
-              <span className="font-semibold text-slate-900">{item.value}</span>
+              <span className="text-gem-ink">{item.label}</span>
+              <span className="font-semibold text-gem-ink">{item.value}</span>
             </div>
           ))}
         </div>
