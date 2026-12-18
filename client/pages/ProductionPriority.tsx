@@ -204,17 +204,6 @@ const sampleOrders: Order[] = [
   },
 ];
 
-const statusColorMap: Record<Order["status"], string> = {
-  "Not Initiated": "bg-red-50 border-red-200",
-  "Pending Diamonds": "bg-yellow-50 border-yellow-200",
-  "Pending Metal": "bg-orange-50 border-orange-200",
-  "In Progress": "bg-blue-50 border-blue-200",
-  "QC Complete": "bg-green-50 border-green-200",
-  "Being Shipped": "bg-purple-50 border-purple-200",
-  Delivered: "bg-slate-50 border-slate-200",
-  Hold: "bg-slate-100 border-slate-300",
-};
-
 const statusBadgeMap: Record<Order["status"], string> = {
   "Not Initiated": "text-red-700 bg-red-100",
   "Pending Diamonds": "text-yellow-700 bg-yellow-100",
@@ -498,62 +487,72 @@ export default function ProductionPriority() {
 
         {/* Kanban View */}
         {viewMode === "kanban" && (
-          <div className="overflow-x-auto -mx-3 sm:mx-0 px-3 sm:px-0">
-            <div className="grid grid-cols-8 gap-3 sm:gap-4 min-w-full">
-              {Object.entries(statusCounts).map(([status, count]) => (
-                <div
-                  key={status}
-                  className="flex flex-col flex-shrink-0 w-64 sm:w-80"
-                >
-                  {/* Column Header */}
-                  <div className="mb-3 sm:mb-4">
-                    <h3 className="font-semibold text-xs sm:text-sm text-slate-900 line-clamp-2">
-                      {status}: {count}
-                    </h3>
-                  </div>
+          <div className="overflow-x-auto pb-2">
+            <div className="flex items-start gap-4">
+              {Object.entries(statusCounts).map(([status, count]) => {
+                const orders = sampleOrders.filter(
+                  (order) => order.status === status,
+                );
+                return (
+                  <div
+                    key={status}
+                    className="flex w-64 flex-shrink-0 flex-col rounded-xl border border-gem-border bg-white/60"
+                  >
+                    {/* Column Header */}
+                    <div className="flex items-center justify-between gap-2 border-b border-gem-border px-3 py-2.5">
+                      <h3 className="truncate text-sm font-semibold text-gem-ink">
+                        {status}
+                      </h3>
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-xs font-semibold ${statusBadgeMap[status as Order["status"]]}`}
+                      >
+                        {count}
+                      </span>
+                    </div>
 
-                  {/* Cards Container */}
-                  <div className="space-y-2 sm:space-y-3 flex-1">
-                    {sampleOrders
-                      .filter((order) => order.status === status)
-                      .map((order) => (
+                    {/* Cards */}
+                    <div className="flex flex-col gap-2 p-2">
+                      {orders.length === 0 && (
+                        <p className="px-1 py-4 text-center text-xs text-gem-subtle">
+                          No orders
+                        </p>
+                      )}
+                      {orders.map((order) => (
                         <div
                           key={order.id}
-                          className={`rounded-lg border-2 p-2 sm:p-3 text-xs ${statusColorMap[status]}`}
+                          className="rounded-lg border border-gem-border bg-white p-3 text-xs shadow-sm"
                         >
-                          <div className="mb-2">
-                            <div className="font-semibold text-slate-900 line-clamp-1">
-                              {order.shipDate}
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="min-w-0">
+                              <div className="truncate text-sm font-semibold text-gem-ink">
+                                {order.shipDate}
+                              </div>
+                              <div className="truncate text-gem-muted">
+                                {order.customer}
+                              </div>
                             </div>
-                            <div className="text-slate-600 text-xs">
-                              SKU ID: {order.id}
-                            </div>
+                            <span
+                              className="flex-shrink-0 rounded-md bg-gem-bg px-1.5 py-0.5 font-semibold text-gem-ink"
+                              title="Priority"
+                            >
+                              P{order.priority}
+                            </span>
                           </div>
-                          <div className="mb-2 pb-2 border-b border-current border-opacity-20">
-                            <div className="text-slate-600 line-clamp-1">
-                              PO: {order.poNo}
-                            </div>
-                            <div className="text-slate-600 line-clamp-1">
-                              {order.customer}
-                            </div>
-                          </div>
-                          <div className="space-y-1 text-xs">
-                            <div className="flex justify-between">
-                              <span className="text-slate-600">Qty:</span>
-                              <span className="font-medium">{order.qty}</span>
-                            </div>
-                            <div className="flex justify-between">
-                              <span className="text-slate-600">Priority:</span>
-                              <span className="font-medium">
-                                {order.priority}
+                          <div className="mt-3 flex items-center justify-between border-t border-gem-border pt-2 text-gem-muted">
+                            <span>PO {order.poNo}</span>
+                            <span>
+                              Qty{" "}
+                              <span className="font-semibold text-gem-ink">
+                                {order.qty}
                               </span>
-                            </div>
+                            </span>
                           </div>
                         </div>
                       ))}
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         )}
