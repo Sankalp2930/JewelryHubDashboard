@@ -5,6 +5,8 @@ import { createServer } from "./server";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
+  // GitHub Pages serves the app from /<repo>/, so the workflow sets BASE_PATH.
+  base: process.env.BASE_PATH || "/",
   server: {
     host: "0.0.0.0",
     port: 8080,
