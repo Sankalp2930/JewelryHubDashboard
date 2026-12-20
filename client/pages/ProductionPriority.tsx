@@ -366,7 +366,7 @@ export default function ProductionPriority() {
               <table className="w-full text-xs sm:text-sm">
                 <thead>
                   <tr className="border-b border-gem-border bg-gem-bg whitespace-nowrap">
-                    <th className="sticky left-0 z-10 bg-gem-bg px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-gem-muted shadow-[1px_0_0_#ECE9E2]">
+                    <th className="sticky left-0 z-10 bg-gem-bg px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-gem-muted shadow-[1px_0_0_#E4E4E7]">
                       Customer
                     </th>
                     <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-gem-muted">
@@ -422,7 +422,7 @@ export default function ProductionPriority() {
                       key={order.id}
                       className="group whitespace-nowrap border-b border-gem-divider hover:bg-gem-bg"
                     >
-                      <td className="sticky left-0 bg-white px-3 sm:px-4 py-2 sm:py-3 font-medium text-gem-ink shadow-[1px_0_0_#ECE9E2] group-hover:bg-gem-bg">
+                      <td className="sticky left-0 bg-white px-3 sm:px-4 py-2 sm:py-3 font-medium text-gem-ink shadow-[1px_0_0_#E4E4E7] group-hover:bg-gem-bg">
                         {order.customer}
                       </td>
                       <td className="px-3 sm:px-4 py-2 sm:py-3 text-gem-muted">

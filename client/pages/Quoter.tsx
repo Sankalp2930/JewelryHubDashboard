@@ -61,10 +61,13 @@ export default function Quoter() {
             >
               Cancel
             </Button>
-            <Button className="bg-gem-sidebar hover:bg-gem-sidebar/90 text-xs sm:text-sm">
+            <Button
+              variant="outline"
+              className="border-gem-accent text-gem-accent hover:bg-gem-accent-soft hover:text-gem-accent text-xs sm:text-sm"
+            >
               Add New Quote
             </Button>
-            <Button className="bg-gem-accent hover:bg-gem-accent/90 text-gem-sidebar text-xs sm:text-sm">
+            <Button className="bg-gem-accent hover:bg-gem-accent-hover text-white text-xs sm:text-sm">
               Save Proposal
             </Button>
           </div>

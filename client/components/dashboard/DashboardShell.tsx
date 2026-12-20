@@ -1,6 +1,14 @@
 import { ReactNode, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Bell, LayoutGrid, ChevronDown, Settings, Upload } from "lucide-react";
+import {
+  Bell,
+  LayoutGrid,
+  ChevronDown,
+  Settings,
+  Upload,
+  PanelLeftClose,
+  PanelLeftOpen,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ChatWidget } from "@/components/chat/ChatWidget";
 import {
@@ -19,8 +27,8 @@ function categoryContainsPath(category: NavCategory, pathname: string) {
 
 const leafBase =
   "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] transition-colors";
-const leafActive = "bg-white/[0.08] text-white font-semibold";
-const leafInactive = "text-[#C9C6C0] font-medium hover:bg-white/[0.06]";
+const leafActive = "bg-gem-accent/20 text-white font-semibold";
+const leafInactive = "text-gem-sidebartext font-medium hover:bg-gem-sidebar-hover hover:text-white";
 
 function LeafLink({ item, active }: { item: NavItem; active: boolean }) {
   const Icon = item.icon;
@@ -51,6 +59,14 @@ export function DashboardShell({
 }: DashboardShellProps) {
   const location = useLocation();
   const pathname = location.pathname;
+
+  // Remember the sidebar state between pages and visits
+  const [collapsed, setCollapsed] = useState(
+    () => localStorage.getItem("sidebar-collapsed") === "true",
+  );
+  useEffect(() => {
+    localStorage.setItem("sidebar-collapsed", String(collapsed));
+  }, [collapsed]);
 
   const [openCategories, setOpenCategories] = useState<Set<string>>(new Set());
   const [openSubgroups, setOpenSubgroups] = useState<Set<string>>(new Set());
@@ -89,16 +105,85 @@ export function DashboardShell({
   return (
     <div className="flex h-dvh w-full overflow-hidden bg-gem-bg font-sans text-gem-ink">
       {/* Sidebar */}
-      <aside className="hidden lg:flex w-[264px] flex-shrink-0 flex-col gap-5 overflow-y-auto bg-gem-sidebar p-5 text-[#E9E7E2]">
-        <Link to="/" className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gem-accent text-sm font-bold text-gem-sidebar">
-            G
-          </div>
-          <span className="text-[17px] font-semibold tracking-tight">
-            Gemstone Insights
-          </span>
-        </Link>
+      <aside
+        className={cn(
+          "hidden lg:flex flex-shrink-0 flex-col gap-5 overflow-y-auto overflow-x-hidden bg-gem-sidebar py-5 text-gem-sidebartext transition-[width] duration-200",
+          collapsed ? "w-[88px] px-2" : "w-[264px] px-5",
+        )}
+      >
+        <div
+          className={cn(
+            "flex items-center",
+            collapsed ? "flex-col gap-3" : "justify-between gap-2.5",
+          )}
+        >
+          <Link to="/" className="flex min-w-0 items-center gap-2.5">
+            <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-gem-accent text-sm font-bold text-white">
+              G
+            </div>
+            {!collapsed && (
+              <span className="truncate font-display text-[17px] font-semibold text-white">
+                Gemstone Insights
+              </span>
+            )}
+          </Link>
+          <button
+            type="button"
+            onClick={() => setCollapsed((c) => !c)}
+            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg text-gem-sidebartext transition-colors hover:bg-gem-sidebar-hover hover:text-white"
+          >
+            {collapsed ? (
+              <PanelLeftOpen className="h-[18px] w-[18px]" />
+            ) : (
+              <PanelLeftClose className="h-[18px] w-[18px]" />
+            )}
+          </button>
+        </div>
 
+        {collapsed ? (
+          <nav className="flex flex-1 flex-col gap-1">
+            {[
+              { key: "overview", label: "Overview", icon: LayoutGrid, to: "/", active: pathname === "/" },
+              ...NAV_CATEGORIES.map((cat) => ({
+                key: cat.key,
+                label: cat.label,
+                icon: cat.icon,
+                to:
+                  cat.items[0]?.path ??
+                  cat.subgroups?.[0]?.items[0]?.path ??
+                  `/section/${cat.key}`,
+                active: categoryContainsPath(cat, pathname),
+              })),
+              {
+                key: MISC_ITEM.key,
+                label: MISC_ITEM.label,
+                icon: MISC_ITEM.icon,
+                to: MISC_ITEM.path,
+                active: pathname === MISC_ITEM.path,
+              },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.key}
+                  to={item.to}
+                  title={item.label}
+                  className={cn(
+                    "flex flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-center text-[10px] leading-tight transition-colors",
+                    item.active
+                      ? "bg-gem-accent/20 font-semibold text-white"
+                      : "text-gem-sidebartext hover:bg-gem-sidebar-hover hover:text-white",
+                  )}
+                >
+                  <Icon className="h-[18px] w-[18px] flex-shrink-0" />
+                  <span className="line-clamp-2 break-words">{item.label}</span>
+                </Link>
+              );
+            })}
+          </nav>
+        ) : (
         <nav className="flex flex-1 flex-col gap-0.5">
           <Link
             to="/"
@@ -142,7 +227,7 @@ export function DashboardShell({
                   onClick={() => toggleCategory(cat.key)}
                   className={cn(
                     "flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
-                    active ? "text-white" : "text-[#C9C6C0] hover:bg-white/[0.06]",
+                    active ? "text-white" : "text-gem-sidebartext hover:bg-gem-sidebar-hover hover:text-white",
                   )}
                 >
                   <CatIcon className="h-[18px] w-[18px] flex-shrink-0" />
@@ -175,7 +260,7 @@ export function DashboardShell({
                               "flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors",
                               sgActive
                                 ? "text-white"
-                                : "text-[#C9C6C0] hover:bg-white/[0.06]",
+                                : "text-gem-sidebartext hover:bg-gem-sidebar-hover hover:text-white",
                             )}
                           >
                             <SgIcon className="h-4 w-4 flex-shrink-0" />
@@ -212,22 +297,40 @@ export function DashboardShell({
             active={pathname === MISC_ITEM.path}
           />
         </nav>
+        )}
 
-        <div className="flex flex-col gap-2.5 border-t border-white/[0.08] pt-5">
-          <button className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-[#C9C6C0] transition-colors hover:bg-white/[0.06]">
+        <div className="flex flex-col gap-2.5 border-t border-gem-sidebar-hover pt-5">
+          <button
+            type="button"
+            title={collapsed ? "Settings" : undefined}
+            className={cn(
+              "rounded-lg font-medium text-gem-sidebartext transition-colors hover:bg-gem-sidebar-hover hover:text-white",
+              collapsed
+                ? "flex flex-col items-center gap-1 px-1 py-2 text-[10px]"
+                : "flex items-center gap-3 px-3 py-2.5 text-sm",
+            )}
+          >
             <Settings className="h-[18px] w-[18px]" />
             Settings
           </button>
-          <div className="flex items-center gap-2.5 px-3 py-1">
-            <div className="flex h-[30px] w-[30px] flex-shrink-0 items-center justify-center rounded-full bg-[#2B2A27] text-xs font-semibold text-[#E9E7E2]">
+          <div
+            className={cn(
+              "flex items-center gap-2.5 py-1",
+              collapsed ? "justify-center" : "px-3",
+            )}
+            title={collapsed ? userName : undefined}
+          >
+            <div className="flex h-[30px] w-[30px] flex-shrink-0 items-center justify-center rounded-full bg-gem-sidebar-hover text-xs font-semibold text-white">
               {userName.charAt(0).toUpperCase()}
             </div>
-            <div className="min-w-0">
-              <div className="truncate text-[13px] font-semibold text-white">
-                {userName}
+            {!collapsed && (
+              <div className="min-w-0">
+                <div className="truncate text-[13px] font-semibold text-white">
+                  {userName}
+                </div>
+                <div className="text-[11px] text-gem-subtle">Operations</div>
               </div>
-              <div className="text-[11px] text-gem-subtle">Operations</div>
-            </div>
+            )}
           </div>
         </div>
       </aside>
@@ -246,9 +349,9 @@ export function DashboardShell({
           <div className="flex flex-wrap items-center gap-4">
             {headerRight}
             <div className="relative">
-              <Bell className="h-[19px] w-[19px] text-[#4A4740]" />
+              <Bell className="h-[19px] w-[19px] text-gem-muted" />
               {unreadNotifications > 0 && (
-                <div className="absolute -right-1 -top-0.5 flex h-[15px] w-[15px] items-center justify-center rounded-full bg-gem-accent text-[9px] font-bold text-gem-sidebar">
+                <div className="absolute -right-1 -top-0.5 flex h-[15px] w-[15px] items-center justify-center rounded-full bg-gem-accent text-[9px] font-bold text-white">
                   {unreadNotifications}
                 </div>
               )}
