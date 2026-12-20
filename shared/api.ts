@@ -10,3 +10,19 @@
 export interface DemoResponse {
   message: string;
 }
+
+/**
+ * Types for the project-assistant chat widget (/api/chat)
+ */
+export interface ChatMessage {
+  role: "user" | "assistant";
+  content: string;
+}
+
+export interface ChatRequest {
+  messages: ChatMessage[];
+}
+
+export interface ChatResponse {
+  reply: string;
+}

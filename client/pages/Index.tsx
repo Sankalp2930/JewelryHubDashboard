@@ -1,10 +1,7 @@
 import { Gem } from "lucide-react";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
-import { KPICards } from "@/components/dashboard/KPICards";
-import { InventoryValueChart } from "@/components/dashboard/InventoryValueChart";
-import { InventoryOverview } from "@/components/dashboard/InventoryOverview";
-import { OrdersOverview } from "@/components/dashboard/OrdersOverview";
-import { RecentActivities } from "@/components/dashboard/RecentActivities";
+import { RiskSummaryCards } from "@/components/dashboard/RiskSummaryCards";
+import { QuickView } from "@/components/dashboard/QuickView";
 
 export default function Index() {
   const userName = "Sankalp";
@@ -24,23 +21,18 @@ export default function Index() {
         </div>
       }
     >
-      {/* Hero moment: inventory value over time */}
-      <InventoryValueChart />
-
-      {/* Key Performance Indicators */}
-      <KPICards />
-
-      {/* Two Column Layout for Main Content */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        {/* Left Column: Inventory and Orders - Takes 2 cols on large screens */}
-        <div className="space-y-6 lg:col-span-2">
-          <InventoryOverview />
-          <OrdersOverview />
-        </div>
-
-        {/* Right Column: Recent Activities - Takes 1 col on large screens */}
-        <RecentActivities />
+      <div>
+        <h1 className="text-[28px] font-bold tracking-tight text-gem-ink">
+          Welcome, <span className="text-gem-info">{userName}</span>
+        </h1>
+        <p className="mt-1 text-sm text-gem-muted">
+          Here's an overview of your production management tools.
+        </p>
       </div>
+
+      <RiskSummaryCards />
+
+      <QuickView />
 
       {/* Footer spacing */}
       <div className="pt-1 text-center text-xs text-gem-subtle">

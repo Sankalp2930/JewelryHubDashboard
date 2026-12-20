@@ -2,6 +2,7 @@ import { ReactNode, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Bell, LayoutGrid, ChevronDown, Settings, Upload } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ChatWidget } from "@/components/chat/ChatWidget";
 import {
   NAV_CATEGORIES,
   MISC_ITEM,
@@ -311,6 +312,8 @@ export function DashboardShell({
           {children}
         </main>
       </div>
+
+      <ChatWidget />
     </div>
   );
 }
