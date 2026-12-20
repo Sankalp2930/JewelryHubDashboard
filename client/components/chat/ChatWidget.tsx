@@ -119,7 +119,7 @@ export function ChatWidget() {
               onClick={send}
               disabled={sending || !input.trim()}
               aria-label="Send message"
-              className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-gem-accent text-gem-sidebar transition-opacity disabled:opacity-40"
+              className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-gem-accent text-white transition-opacity disabled:opacity-40"
             >
               <Send className="h-4 w-4" />
             </button>
