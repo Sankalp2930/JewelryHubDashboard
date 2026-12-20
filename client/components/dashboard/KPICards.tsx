@@ -5,8 +5,6 @@ import {
   Users,
   AlertCircle,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { Sparkline } from "./Sparkline";
 
 interface KPIData {
   label: string;
@@ -15,14 +13,8 @@ interface KPIData {
   delta: number;
   deltaLabel: string;
   goodWhen: "up" | "down";
-  series: number[];
   icon: React.ReactNode;
-  iconBg: string;
-  iconColor: string;
 }
-
-const GOOD = "#3F7A4F";
-const BAD = "#A5493F";
 
 const kpiData: KPIData[] = [
   {
@@ -32,10 +24,7 @@ const kpiData: KPIData[] = [
     delta: 12.5,
     deltaLabel: "+12.5%",
     goodWhen: "up",
-    series: [2.02, 2.08, 2.12, 2.18, 2.24, 2.3, 2.37, 2.4],
-    icon: <Package className="h-5 w-5" />,
-    iconBg: "bg-blue-50",
-    iconColor: "text-blue-600",
+    icon: <Package className="h-[18px] w-[18px]" />,
   },
   {
     label: "Pending Orders",
@@ -43,10 +32,7 @@ const kpiData: KPIData[] = [
     delta: -2,
     deltaLabel: "-2 this month",
     goodWhen: "down",
-    series: [31, 29, 28, 27, 26, 25, 25, 24],
-    icon: <ShoppingCart className="h-5 w-5" />,
-    iconBg: "bg-amber-50",
-    iconColor: "text-amber-600",
+    icon: <ShoppingCart className="h-[18px] w-[18px]" />,
   },
   {
     label: "Active Quotations",
@@ -54,10 +40,7 @@ const kpiData: KPIData[] = [
     delta: 4,
     deltaLabel: "+4 this month",
     goodWhen: "up",
-    series: [11, 12, 13, 14, 15, 16, 17, 18],
-    icon: <TrendingUp className="h-5 w-5" />,
-    iconBg: "bg-purple-50",
-    iconColor: "text-purple-600",
+    icon: <TrendingUp className="h-[18px] w-[18px]" />,
   },
   {
     label: "Low Stock Items",
@@ -65,10 +48,7 @@ const kpiData: KPIData[] = [
     delta: 3,
     deltaLabel: "+3 this month",
     goodWhen: "down",
-    series: [3, 3, 4, 4, 5, 6, 6, 7],
-    icon: <AlertCircle className="h-5 w-5" />,
-    iconBg: "bg-red-50",
-    iconColor: "text-red-600",
+    icon: <AlertCircle className="h-[18px] w-[18px]" />,
   },
   {
     label: "Connected Clients",
@@ -76,10 +56,7 @@ const kpiData: KPIData[] = [
     delta: 8,
     deltaLabel: "+8 this month",
     goodWhen: "up",
-    series: [138, 141, 144, 147, 150, 152, 154, 156],
-    icon: <Users className="h-5 w-5" />,
-    iconBg: "bg-green-50",
-    iconColor: "text-green-600",
+    icon: <Users className="h-[18px] w-[18px]" />,
   },
 ];
 
@@ -89,7 +66,7 @@ export function KPICards() {
       {kpiData.map((kpi) => {
         const isGood =
           kpi.goodWhen === "up" ? kpi.delta >= 0 : kpi.delta <= 0;
-        const trendColor = isGood ? GOOD : BAD;
+        const trendColorClass = isGood ? "text-gem-good" : "text-gem-bad";
 
         return (
           <div key={kpi.label} className="gem-card p-4">
@@ -97,18 +74,12 @@ export function KPICards() {
               <span className="text-xs font-semibold text-gem-subtle">
                 {kpi.label}
               </span>
-              <div
-                className={cn(
-                  "flex h-[30px] w-[30px] flex-shrink-0 items-center justify-center rounded-lg",
-                  kpi.iconBg,
-                  kpi.iconColor,
-                )}
-              >
+              <div className="flex h-[30px] w-[30px] flex-shrink-0 items-center justify-center rounded-lg bg-gem-bg text-gem-subtle">
                 {kpi.icon}
               </div>
             </div>
 
-            <div className="gem-num mt-3 flex items-baseline gap-1 text-[23px] font-bold">
+            <div className="gem-num mt-3 flex items-baseline gap-1 text-[23px] font-bold text-gem-ink">
               {kpi.value}
               {kpi.unit && (
                 <span className="text-sm font-medium text-gem-muted">
@@ -117,28 +88,24 @@ export function KPICards() {
               )}
             </div>
 
-            <div className="mt-2.5 flex items-center justify-between gap-2">
-              <div
-                className="flex items-center gap-1.5 text-xs font-semibold"
-                style={{ color: trendColor }}
+            <div
+              className={`mt-2.5 flex items-center gap-1.5 text-xs font-semibold ${trendColorClass}`}
+            >
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2.5}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                style={{ transform: kpi.delta >= 0 ? "none" : "scaleY(-1)" }}
               >
-                <svg
-                  width="12"
-                  height="12"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={2.5}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  style={{ transform: kpi.delta >= 0 ? "none" : "scaleY(-1)" }}
-                >
-                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
-                  <polyline points="17 6 23 6 23 12" />
-                </svg>
-                {kpi.deltaLabel}
-              </div>
-              <Sparkline data={kpi.series} color={trendColor} />
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                <polyline points="17 6 23 6 23 12" />
+              </svg>
+              {kpi.deltaLabel}
             </div>
           </div>
         );

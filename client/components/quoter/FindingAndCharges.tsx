@@ -10,8 +10,8 @@ export function FindingAndCharges() {
   return (
     <div className="space-y-4 sm:space-y-6">
       {/* Finding Details */}
-      <div className="rounded-lg border border-slate-200 bg-white p-3 sm:p-6">
-        <h3 className="mb-3 sm:mb-4 text-base sm:text-lg font-semibold text-slate-900">
+      <div className="gem-card p-3 sm:p-6">
+        <h3 className="mb-3 sm:mb-4 text-base sm:text-lg font-semibold text-gem-ink">
           Finding Details
         </h3>
 
@@ -19,23 +19,23 @@ export function FindingAndCharges() {
         <div className="overflow-x-auto -mx-3 sm:mx-0 px-3 sm:px-0">
           <table className="w-full text-xs sm:text-sm">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50 whitespace-nowrap">
-                <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-left font-semibold text-slate-700">
+              <tr className="border-b border-gem-border bg-gem-bg whitespace-nowrap">
+                <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-left font-semibold text-gem-muted">
                   Type
                 </th>
-                <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-left font-semibold text-slate-700">
+                <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-left font-semibold text-gem-muted">
                   Size
                 </th>
-                <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center font-semibold text-slate-700">
+                <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center font-semibold text-gem-muted">
                   Qty
                 </th>
-                <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center font-semibold text-slate-700">
+                <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center font-semibold text-gem-muted">
                   Rate
                 </th>
-                <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center font-semibold text-slate-700">
+                <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center font-semibold text-gem-muted">
                   Cost
                 </th>
-                <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-left font-semibold text-slate-700">
+                <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-left font-semibold text-gem-muted">
                   Remark
                 </th>
               </tr>
@@ -44,44 +44,44 @@ export function FindingAndCharges() {
               {findings.map((finding) => (
                 <tr
                   key={finding.id}
-                  className="border-b border-slate-100 whitespace-nowrap"
+                  className="border-b border-gem-divider whitespace-nowrap"
                 >
                   <td className="px-1.5 sm:px-3 py-1.5 sm:py-2">
                     <input
                       type="text"
                       placeholder="Type"
-                      className="w-24 sm:w-32 rounded border border-slate-300 px-1 sm:px-2 py-0.5 sm:py-1 text-xs"
+                      className="w-24 sm:w-32 rounded border border-gem-border px-1 sm:px-2 py-0.5 sm:py-1 text-xs"
                     />
                   </td>
                   <td className="px-1.5 sm:px-3 py-1.5 sm:py-2">
                     <input
                       type="text"
                       placeholder="Size"
-                      className="w-20 sm:w-24 rounded border border-slate-300 px-1 sm:px-2 py-0.5 sm:py-1 text-xs"
+                      className="w-20 sm:w-24 rounded border border-gem-border px-1 sm:px-2 py-0.5 sm:py-1 text-xs"
                     />
                   </td>
                   <td className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center">
                     <input
                       type="number"
                       defaultValue="0"
-                      className="w-12 sm:w-16 rounded border border-slate-300 px-1 sm:px-2 py-0.5 sm:py-1 text-xs text-center"
+                      className="w-12 sm:w-16 rounded border border-gem-border px-1 sm:px-2 py-0.5 sm:py-1 text-xs text-center"
                     />
                   </td>
                   <td className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center">
                     <input
                       type="number"
                       defaultValue="0"
-                      className="w-12 sm:w-16 rounded border border-slate-300 px-1 sm:px-2 py-0.5 sm:py-1 text-xs text-center"
+                      className="w-12 sm:w-16 rounded border border-gem-border px-1 sm:px-2 py-0.5 sm:py-1 text-xs text-center"
                     />
                   </td>
-                  <td className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center font-semibold text-slate-900">
+                  <td className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center font-semibold text-gem-ink">
                     0.00
                   </td>
                   <td className="px-1.5 sm:px-3 py-1.5 sm:py-2">
                     <input
                       type="text"
                       placeholder="Remark"
-                      className="w-20 sm:w-24 rounded border border-slate-300 px-1 sm:px-2 py-0.5 sm:py-1 text-xs"
+                      className="w-20 sm:w-24 rounded border border-gem-border px-1 sm:px-2 py-0.5 sm:py-1 text-xs"
                     />
                   </td>
                 </tr>
@@ -97,12 +97,12 @@ export function FindingAndCharges() {
       </div>
 
       {/* Additional Charges */}
-      <div className="rounded-lg border border-slate-200 bg-white p-3 sm:p-6">
-        <h3 className="mb-3 sm:mb-4 text-base sm:text-lg font-semibold text-slate-900">
+      <div className="gem-card p-3 sm:p-6">
+        <h3 className="mb-3 sm:mb-4 text-base sm:text-lg font-semibold text-gem-ink">
           Additional Charges (Vendor CS)
         </h3>
 
-        <ul className="space-y-2 text-xs sm:text-sm text-slate-700">
+        <ul className="space-y-2 text-xs sm:text-sm text-gem-muted">
           <li className="flex justify-between">
             <span>Casting: </span>
             <span className="font-semibold">$6.00</span>

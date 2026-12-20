@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import { Info, Check } from "lucide-react";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import { Button } from "@/components/ui/button";
 import { FileUploadSection } from "@/components/file-upload/FileUploadSection";
@@ -71,20 +72,33 @@ export default function FileUpload() {
     >
       <div>
         {/* Info Section */}
-        <div className="mb-6 sm:mb-8 rounded-lg border border-blue-200 bg-blue-50 p-3 sm:p-6">
-          <h2 className="text-base sm:text-lg font-semibold text-blue-900 mb-2">
-            📋 Batch Upload System
+        <div className="gem-card mb-6 sm:mb-8 p-3 sm:p-6">
+          <h2 className="flex items-center gap-2 text-base sm:text-lg font-semibold text-gem-ink mb-2">
+            <Info className="h-[18px] w-[18px] text-gem-info" />
+            Batch upload system
           </h2>
-          <p className="text-xs sm:text-sm text-blue-800">
+          <p className="text-xs sm:text-sm text-gem-muted">
             Upload Excel files to synchronize your inventory, orders, and
             production data. Files are processed in the background and will be
             merged with existing data.
           </p>
-          <ul className="mt-3 sm:mt-4 space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-blue-800 ml-4">
-            <li>✓ Supports Excel (.xls, .xlsx) formats only</li>
-            <li>✓ Files are automatically validated before processing</li>
-            <li>✓ You'll receive a confirmation email after processing</li>
-            <li>✓ Upload multiple files simultaneously</li>
+          <ul className="mt-3 sm:mt-4 space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-gem-muted">
+            <li className="flex items-center gap-2">
+              <Check className="h-3.5 w-3.5 flex-shrink-0 text-gem-good" />
+              Supports Excel (.xls, .xlsx) formats only
+            </li>
+            <li className="flex items-center gap-2">
+              <Check className="h-3.5 w-3.5 flex-shrink-0 text-gem-good" />
+              Files are automatically validated before processing
+            </li>
+            <li className="flex items-center gap-2">
+              <Check className="h-3.5 w-3.5 flex-shrink-0 text-gem-good" />
+              You'll receive a confirmation email after processing
+            </li>
+            <li className="flex items-center gap-2">
+              <Check className="h-3.5 w-3.5 flex-shrink-0 text-gem-good" />
+              Upload multiple files simultaneously
+            </li>
           </ul>
         </div>
 
@@ -101,12 +115,12 @@ export default function FileUpload() {
         </div>
 
         {/* Action Buttons */}
-        <div className="mt-8 sm:mt-12 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4 rounded-lg border border-slate-200 bg-white p-3 sm:p-6">
+        <div className="gem-card mt-8 sm:mt-12 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4 p-3 sm:p-6">
           <div className="min-w-0">
-            <h3 className="text-base sm:text-lg font-semibold text-slate-900">
+            <h3 className="text-base sm:text-lg font-semibold text-gem-ink">
               Ready to upload?
             </h3>
-            <p className="mt-0.5 sm:mt-1 text-xs sm:text-sm text-slate-600">
+            <p className="mt-0.5 sm:mt-1 text-xs sm:text-sm text-gem-muted">
               All files have been selected and validated
             </p>
           </div>
@@ -118,17 +132,15 @@ export default function FileUpload() {
             >
               Cancel
             </Button>
-            <Button className="bg-slate-900 hover:bg-slate-800 text-xs sm:text-sm">
-              Submit All Files
-            </Button>
+            <Button className="text-xs sm:text-sm">Submit all files</Button>
           </div>
         </div>
 
         {/* Footer */}
-        <div className="mt-8 sm:mt-12 text-center text-xs sm:text-sm text-slate-500">
+        <div className="mt-8 sm:mt-12 text-center text-xs sm:text-sm text-gem-subtle">
           <p>
             Need help? Contact support or refer to the{" "}
-            <button className="text-blue-600 hover:underline">
+            <button className="text-gem-accent hover:underline">
               file upload guide
             </button>
           </p>

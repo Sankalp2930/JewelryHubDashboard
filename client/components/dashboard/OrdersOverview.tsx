@@ -73,25 +73,25 @@ const orders: Order[] = [
 ];
 
 const statusConfig = {
-  pending: { label: "Pending", badge: "bg-slate-100 text-slate-800" },
+  pending: { label: "Pending", badge: "bg-gem-subtle/10 text-gem-muted" },
   approved: {
     label: "Approved",
-    badge: "bg-blue-100 text-blue-800",
+    badge: "bg-gem-info/10 text-gem-info",
   },
   processing: {
     label: "Processing",
-    badge: "bg-amber-100 text-amber-800",
+    badge: "bg-gem-warn/10 text-gem-warn",
   },
   completed: {
     label: "Completed",
-    badge: "bg-green-100 text-green-800",
+    badge: "bg-gem-good/10 text-gem-good",
   },
 };
 
 const priorityConfig = {
-  high: "border-l-4 border-l-red-500",
-  normal: "border-l-4 border-l-slate-300",
-  low: "border-l-4 border-l-slate-200",
+  high: "border-l-4 border-l-gem-bad",
+  normal: "border-l-4 border-l-transparent",
+  low: "border-l-4 border-l-transparent",
 };
 
 export function OrdersOverview() {

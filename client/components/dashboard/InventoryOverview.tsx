@@ -68,18 +68,21 @@ const inventoryItems: InventoryItem[] = [
 
 const statusConfig = {
   healthy: {
-    badge: "bg-green-100 text-green-800",
-    bar: "bg-green-500",
+    badge: "bg-gem-good/10 text-gem-good",
+    bar: "bg-gem-good",
+    icon: "text-gem-good",
     text: "In Stock",
   },
   low: {
-    badge: "bg-amber-100 text-amber-800",
-    bar: "bg-amber-500",
+    badge: "bg-gem-warn/10 text-gem-warn",
+    bar: "bg-gem-warn",
+    icon: "text-gem-warn",
     text: "Low Stock",
   },
   critical: {
-    badge: "bg-red-100 text-red-800",
-    bar: "bg-red-500",
+    badge: "bg-gem-bad/10 text-gem-bad",
+    bar: "bg-gem-bad",
+    icon: "text-gem-bad",
     text: "Critical",
   },
 };
@@ -127,7 +130,12 @@ export function InventoryOverview() {
                   {statusConfig[item.status].text}
                 </span>
                 {item.status !== "healthy" && (
-                  <AlertTriangle className="h-3 sm:h-4 w-3 sm:w-4 text-amber-500 flex-shrink-0" />
+                  <AlertTriangle
+                    className={cn(
+                      "h-3 sm:h-4 w-3 sm:w-4 flex-shrink-0",
+                      statusConfig[item.status].icon,
+                    )}
+                  />
                 )}
               </div>
             </div>

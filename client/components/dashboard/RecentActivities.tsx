@@ -66,34 +66,10 @@ const activities: Activity[] = [
 ];
 
 const typeConfig = {
-  alert: {
-    container: "bg-red-50 border-red-200",
-    title: "text-red-900",
-    desc: "text-red-700",
-    icon: "text-red-600",
-    time: "text-red-600",
-  },
-  update: {
-    container: "bg-blue-50 border-blue-200",
-    title: "text-blue-900",
-    desc: "text-blue-700",
-    icon: "text-blue-600",
-    time: "text-blue-600",
-  },
-  info: {
-    container: "bg-slate-50 border-slate-200",
-    title: "text-slate-900",
-    desc: "text-slate-700",
-    icon: "text-slate-600",
-    time: "text-slate-600",
-  },
-  success: {
-    container: "bg-green-50 border-green-200",
-    title: "text-green-900",
-    desc: "text-green-700",
-    icon: "text-green-600",
-    time: "text-green-600",
-  },
+  alert: { iconBg: "bg-gem-bad/10", icon: "text-gem-bad" },
+  update: { iconBg: "bg-gem-info/10", icon: "text-gem-info" },
+  info: { iconBg: "bg-gem-bg", icon: "text-gem-subtle" },
+  success: { iconBg: "bg-gem-good/10", icon: "text-gem-good" },
 };
 
 export function RecentActivities() {
@@ -109,15 +85,16 @@ export function RecentActivities() {
           return (
             <div
               key={activity.id}
-              className={cn(
-                "rounded-lg border p-2.5 sm:p-4 transition-colors hover:shadow-sm",
-                config.container,
-              )}
+              className="rounded-lg border border-gem-border p-2.5 sm:p-4 transition-colors hover:border-gem-accent/40"
             >
               <div className="flex items-start gap-2 sm:gap-4">
                 {/* Icon */}
                 <div
-                  className={cn("flex-shrink-0 mt-0.5 sm:mt-1", config.icon)}
+                  className={cn(
+                    "flex h-7 w-7 sm:h-8 sm:w-8 flex-shrink-0 items-center justify-center rounded-lg",
+                    config.iconBg,
+                    config.icon,
+                  )}
                 >
                   <span className="block h-4 w-4 sm:h-5 sm:w-5">
                     {activity.icon}
@@ -127,33 +104,18 @@ export function RecentActivities() {
                 {/* Content */}
                 <div className="flex-1 min-w-0">
                   <div className="flex flex-col gap-1">
-                    <h3
-                      className={cn(
-                        "text-xs sm:text-sm font-semibold",
-                        config.title,
-                      )}
-                    >
+                    <h3 className="text-xs sm:text-sm font-semibold text-gem-ink">
                       {activity.title}
                       {activity.actionRequired && (
-                        <span className="ml-2 inline-block h-1.5 w-1.5 rounded-full bg-red-500" />
+                        <span className="ml-2 inline-block h-1.5 w-1.5 rounded-full bg-gem-bad" />
                       )}
                     </h3>
-                    <p
-                      className={cn(
-                        "text-xs leading-relaxed line-clamp-2",
-                        config.desc,
-                      )}
-                    >
+                    <p className="text-xs leading-relaxed text-gem-muted line-clamp-2">
                       {activity.description}
                     </p>
 
                     {/* Time */}
-                    <div
-                      className={cn(
-                        "flex-shrink-0 text-xs font-medium flex items-center gap-1 whitespace-nowrap mt-1 sm:mt-0",
-                        config.time,
-                      )}
-                    >
+                    <div className="flex-shrink-0 text-xs font-medium flex items-center gap-1 whitespace-nowrap mt-1 sm:mt-0 text-gem-subtle">
                       <Clock className="h-3 w-3" />
                       {activity.timestamp}
                     </div>

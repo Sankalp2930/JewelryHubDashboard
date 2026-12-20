@@ -60,8 +60,8 @@ export function StoneDetailsTable() {
   };
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-3 sm:p-6">
-      <h3 className="mb-3 sm:mb-4 text-base sm:text-lg font-semibold text-slate-900">
+    <div className="gem-card p-3 sm:p-6">
+      <h3 className="mb-3 sm:mb-4 text-base sm:text-lg font-semibold text-gem-ink">
         Stone Details
       </h3>
 
@@ -69,38 +69,38 @@ export function StoneDetailsTable() {
       <div className="overflow-x-auto -mx-3 sm:mx-0 px-3 sm:px-0">
         <table className="w-full text-xs sm:text-sm">
           <thead>
-            <tr className="border-b border-slate-200 bg-slate-50 whitespace-nowrap">
-              <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-left font-semibold text-slate-700">
+            <tr className="border-b border-gem-border bg-gem-bg whitespace-nowrap">
+              <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-left font-semibold text-gem-muted">
                 Type
               </th>
-              <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-left font-semibold text-slate-700">
+              <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-left font-semibold text-gem-muted">
                 Quality
               </th>
-              <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-left font-semibold text-slate-700">
+              <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-left font-semibold text-gem-muted">
                 Shape
               </th>
-              <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-left font-semibold text-slate-700">
+              <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-left font-semibold text-gem-muted">
                 Size
               </th>
-              <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center font-semibold text-slate-700">
+              <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center font-semibold text-gem-muted">
                 Count
               </th>
-              <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center font-semibold text-slate-700">
+              <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center font-semibold text-gem-muted">
                 Avg Wt
               </th>
-              <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center font-semibold text-slate-700">
+              <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center font-semibold text-gem-muted">
                 Rate
               </th>
-              <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center font-semibold text-slate-700">
+              <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center font-semibold text-gem-muted">
                 Carat
               </th>
-              <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center font-semibold text-slate-700">
+              <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center font-semibold text-gem-muted">
                 Amount
               </th>
-              <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-left font-semibold text-slate-700">
+              <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-left font-semibold text-gem-muted">
                 Setting
               </th>
-              <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-left font-semibold text-slate-700">
+              <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-left font-semibold text-gem-muted">
                 Remark
               </th>
               <th className="px-1.5 sm:px-3 py-1.5 sm:py-2 w-6 sm:w-8"></th>
@@ -110,10 +110,10 @@ export function StoneDetailsTable() {
             {stones.map((stone) => (
               <tr
                 key={stone.id}
-                className="border-b border-slate-100 hover:bg-slate-50 whitespace-nowrap"
+                className="border-b border-gem-divider hover:bg-gem-bg whitespace-nowrap"
               >
                 <td className="px-1.5 sm:px-3 py-1.5 sm:py-2">
-                  <select className="rounded border border-slate-300 px-1 sm:px-2 py-0.5 sm:py-1 text-xs">
+                  <select className="rounded border border-gem-border px-1 sm:px-2 py-0.5 sm:py-1 text-xs">
                     <option>Diamond</option>
                     <option>Ruby</option>
                     <option>Sapphire</option>
@@ -121,14 +121,14 @@ export function StoneDetailsTable() {
                   </select>
                 </td>
                 <td className="px-1.5 sm:px-3 py-1.5 sm:py-2">
-                  <select className="rounded border border-slate-300 px-1 sm:px-2 py-0.5 sm:py-1 text-xs">
+                  <select className="rounded border border-gem-border px-1 sm:px-2 py-0.5 sm:py-1 text-xs">
                     <option>QA</option>
                     <option>QB</option>
                     <option>QC</option>
                   </select>
                 </td>
                 <td className="px-1.5 sm:px-3 py-1.5 sm:py-2">
-                  <select className="rounded border border-slate-300 px-1 sm:px-2 py-0.5 sm:py-1 text-xs">
+                  <select className="rounded border border-gem-border px-1 sm:px-2 py-0.5 sm:py-1 text-xs">
                     <option>Round</option>
                     <option>Oval</option>
                     <option>Cushion</option>
@@ -136,7 +136,7 @@ export function StoneDetailsTable() {
                   </select>
                 </td>
                 <td className="px-1.5 sm:px-3 py-1.5 sm:py-2">
-                  <select className="rounded border border-slate-300 px-1 sm:px-2 py-0.5 sm:py-1 text-xs">
+                  <select className="rounded border border-gem-border px-1 sm:px-2 py-0.5 sm:py-1 text-xs">
                     <option>Small</option>
                     <option>Medium</option>
                     <option>Large</option>
@@ -146,31 +146,31 @@ export function StoneDetailsTable() {
                   <input
                     type="number"
                     defaultValue="0"
-                    className="w-12 sm:w-16 rounded border border-slate-300 px-1 sm:px-2 py-0.5 sm:py-1 text-xs text-center"
+                    className="w-12 sm:w-16 rounded border border-gem-border px-1 sm:px-2 py-0.5 sm:py-1 text-xs text-center"
                   />
                 </td>
                 <td className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center">
                   <input
                     type="number"
                     defaultValue="0"
-                    className="w-12 sm:w-16 rounded border border-slate-300 px-1 sm:px-2 py-0.5 sm:py-1 text-xs text-center"
+                    className="w-12 sm:w-16 rounded border border-gem-border px-1 sm:px-2 py-0.5 sm:py-1 text-xs text-center"
                   />
                 </td>
                 <td className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center">
                   <input
                     type="number"
                     defaultValue="0"
-                    className="w-12 sm:w-16 rounded border border-slate-300 px-1 sm:px-2 py-0.5 sm:py-1 text-xs text-center"
+                    className="w-12 sm:w-16 rounded border border-gem-border px-1 sm:px-2 py-0.5 sm:py-1 text-xs text-center"
                   />
                 </td>
-                <td className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center font-semibold text-slate-900">
+                <td className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center font-semibold text-gem-ink">
                   0.000
                 </td>
-                <td className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center font-semibold text-slate-900">
+                <td className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center font-semibold text-gem-ink">
                   0.00
                 </td>
                 <td className="px-1.5 sm:px-3 py-1.5 sm:py-2">
-                  <select className="rounded border border-slate-300 px-1 sm:px-2 py-0.5 sm:py-1 text-xs">
+                  <select className="rounded border border-gem-border px-1 sm:px-2 py-0.5 sm:py-1 text-xs">
                     <option>Prong</option>
                     <option>Bezel</option>
                     <option>Tension</option>
@@ -180,27 +180,27 @@ export function StoneDetailsTable() {
                   <input
                     type="text"
                     placeholder="Add remark"
-                    className="w-16 sm:w-20 rounded border border-slate-300 px-1 sm:px-2 py-0.5 sm:py-1 text-xs"
+                    className="w-16 sm:w-20 rounded border border-gem-border px-1 sm:px-2 py-0.5 sm:py-1 text-xs"
                   />
                 </td>
                 <td className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center">
                   <button
                     onClick={() => removeStone(stone.id)}
-                    className="text-red-500 hover:text-red-700"
+                    className="text-gem-bad hover:text-gem-bad"
                   >
                     <X className="h-3 sm:h-4 w-3 sm:w-4" />
                   </button>
                 </td>
               </tr>
             ))}
-            <tr className="bg-slate-50 whitespace-nowrap">
+            <tr className="bg-gem-bg whitespace-nowrap">
               <td
                 colSpan={11}
-                className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-right font-semibold text-slate-900"
+                className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-right font-semibold text-gem-ink"
               >
                 Total
               </td>
-              <td className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center font-semibold text-slate-900">
+              <td className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center font-semibold text-gem-ink">
                 0
               </td>
             </tr>

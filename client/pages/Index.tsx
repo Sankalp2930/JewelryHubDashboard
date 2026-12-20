@@ -1,5 +1,7 @@
+import { Gem } from "lucide-react";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import { KPICards } from "@/components/dashboard/KPICards";
+import { InventoryValueChart } from "@/components/dashboard/InventoryValueChart";
 import { InventoryOverview } from "@/components/dashboard/InventoryOverview";
 import { OrdersOverview } from "@/components/dashboard/OrdersOverview";
 import { RecentActivities } from "@/components/dashboard/RecentActivities";
@@ -15,13 +17,16 @@ export default function Index() {
       unreadNotifications={3}
       headerRight={
         <div className="flex items-center gap-2 rounded-lg border border-gem-border bg-gem-bg px-3 py-2">
-          <span className="h-2 w-2 animate-pulse rounded-full bg-gem-good" />
+          <Gem className="h-3.5 w-3.5 animate-pulse text-gem-accent" />
           <span className="text-xs font-medium text-gem-muted">
             System online
           </span>
         </div>
       }
     >
+      {/* Hero moment: inventory value over time */}
+      <InventoryValueChart />
+
       {/* Key Performance Indicators */}
       <KPICards />
 

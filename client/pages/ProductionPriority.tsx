@@ -205,14 +205,14 @@ const sampleOrders: Order[] = [
 ];
 
 const statusBadgeMap: Record<Order["status"], string> = {
-  "Not Initiated": "text-red-700 bg-red-100",
-  "Pending Diamonds": "text-yellow-700 bg-yellow-100",
-  "Pending Metal": "text-orange-700 bg-orange-100",
-  "In Progress": "text-blue-700 bg-blue-100",
-  "QC Complete": "text-green-700 bg-green-100",
-  "Being Shipped": "text-purple-700 bg-purple-100",
-  Delivered: "text-slate-700 bg-slate-100",
-  Hold: "text-slate-700 bg-slate-200",
+  "Not Initiated": "text-gem-bad bg-gem-bad/10",
+  "Pending Diamonds": "text-gem-warn bg-gem-warn/10",
+  "Pending Metal": "text-gem-warn bg-gem-warn/10",
+  "In Progress": "text-gem-info bg-gem-info/10",
+  "QC Complete": "text-gem-good bg-gem-good/10",
+  "Being Shipped": "text-gem-violet bg-gem-violet/10",
+  Delivered: "text-gem-muted bg-gem-bg",
+  Hold: "text-gem-muted bg-gem-border",
 };
 
 export default function ProductionPriority() {
@@ -249,95 +249,95 @@ export default function ProductionPriority() {
     >
       <div>
         {/* Filters Section */}
-        <div className="rounded-lg border border-slate-200 bg-white p-3 sm:p-6 mb-4 sm:mb-6">
+        <div className="rounded-lg border border-gem-border bg-white p-3 sm:p-6 mb-4 sm:mb-6">
           {/* Filter Dropdowns */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 mb-4">
             <div>
-              <label className="block text-xs sm:text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-xs sm:text-sm font-medium text-gem-muted mb-1">
                 Origins
               </label>
               <div className="relative">
                 <select
                   value={selectedOrigin}
                   onChange={(e) => setSelectedOrigin(e.target.value)}
-                  className="w-full h-8 sm:h-9 px-3 border border-slate-300 rounded-md text-xs sm:text-sm bg-white appearance-none cursor-pointer hover:border-slate-400"
+                  className="w-full h-8 sm:h-9 px-3 border border-gem-border rounded-md text-xs sm:text-sm bg-white appearance-none cursor-pointer hover:border-gem-subtle"
                 >
                   <option>All Origins</option>
                 </select>
-                <ChevronDown className="absolute right-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none" />
+                <ChevronDown className="absolute right-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gem-subtle pointer-events-none" />
               </div>
-              <p className="text-xs text-slate-500 mt-1">Filter by Team No</p>
+              <p className="text-xs text-gem-subtle mt-1">Filter by Team No</p>
             </div>
 
             <div>
-              <label className="block text-xs sm:text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-xs sm:text-sm font-medium text-gem-muted mb-1">
                 Vendors
               </label>
               <div className="relative">
                 <select
                   value={selectedVendor}
                   onChange={(e) => setSelectedVendor(e.target.value)}
-                  className="w-full h-8 sm:h-9 px-3 border border-slate-300 rounded-md text-xs sm:text-sm bg-white appearance-none cursor-pointer hover:border-slate-400"
+                  className="w-full h-8 sm:h-9 px-3 border border-gem-border rounded-md text-xs sm:text-sm bg-white appearance-none cursor-pointer hover:border-gem-subtle"
                 >
                   <option>All Vendors</option>
                 </select>
-                <ChevronDown className="absolute right-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none" />
+                <ChevronDown className="absolute right-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gem-subtle pointer-events-none" />
               </div>
-              <p className="text-xs text-slate-500 mt-1">Filter by Item ID</p>
+              <p className="text-xs text-gem-subtle mt-1">Filter by Item ID</p>
             </div>
 
             <div>
-              <label className="block text-xs sm:text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-xs sm:text-sm font-medium text-gem-muted mb-1">
                 Priority
               </label>
               <div className="relative">
                 <select
                   value={selectedPriority}
                   onChange={(e) => setSelectedPriority(e.target.value)}
-                  className="w-full h-8 sm:h-9 px-3 border border-slate-300 rounded-md text-xs sm:text-sm bg-white appearance-none cursor-pointer hover:border-slate-400"
+                  className="w-full h-8 sm:h-9 px-3 border border-gem-border rounded-md text-xs sm:text-sm bg-white appearance-none cursor-pointer hover:border-gem-subtle"
                 >
                   <option>All Priority</option>
                 </select>
-                <ChevronDown className="absolute right-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none" />
+                <ChevronDown className="absolute right-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gem-subtle pointer-events-none" />
               </div>
-              <p className="text-xs text-slate-500 mt-1">Filter by Customer</p>
+              <p className="text-xs text-gem-subtle mt-1">Filter by Customer</p>
             </div>
 
             <div>
-              <label className="block text-xs sm:text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-xs sm:text-sm font-medium text-gem-muted mb-1">
                 Orders
               </label>
               <div className="relative">
                 <select
                   value={selectedOrders}
                   onChange={(e) => setSelectedOrders(e.target.value)}
-                  className="w-full h-8 sm:h-9 px-3 border border-slate-300 rounded-md text-xs sm:text-sm bg-white appearance-none cursor-pointer hover:border-slate-400"
+                  className="w-full h-8 sm:h-9 px-3 border border-gem-border rounded-md text-xs sm:text-sm bg-white appearance-none cursor-pointer hover:border-gem-subtle"
                 >
                   <option>All Orders</option>
                 </select>
-                <ChevronDown className="absolute right-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none" />
+                <ChevronDown className="absolute right-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gem-subtle pointer-events-none" />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs sm:text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-xs sm:text-sm font-medium text-gem-muted mb-1">
                 Status
               </label>
               <div className="relative">
                 <select
                   value={selectedStatus}
                   onChange={(e) => setSelectedStatus(e.target.value)}
-                  className="w-full h-8 sm:h-9 px-3 border border-slate-300 rounded-md text-xs sm:text-sm bg-white appearance-none cursor-pointer hover:border-slate-400"
+                  className="w-full h-8 sm:h-9 px-3 border border-gem-border rounded-md text-xs sm:text-sm bg-white appearance-none cursor-pointer hover:border-gem-subtle"
                 >
                   <option>All Status</option>
                 </select>
-                <ChevronDown className="absolute right-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none" />
+                <ChevronDown className="absolute right-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gem-subtle pointer-events-none" />
               </div>
             </div>
           </div>
 
           {/* View Toggle */}
-          <div className="flex gap-2 pt-3 sm:pt-4 border-t border-slate-200">
+          <div className="flex gap-2 pt-3 sm:pt-4 border-t border-gem-border">
             <Button
               onClick={() => setViewMode("list")}
               variant={viewMode === "list" ? "default" : "outline"}
@@ -361,57 +361,57 @@ export default function ProductionPriority() {
 
         {/* List View */}
         {viewMode === "list" && (
-          <div className="rounded-lg border border-slate-200 bg-white overflow-hidden">
+          <div className="rounded-lg border border-gem-border bg-white overflow-hidden">
             <div className="overflow-x-auto -mx-3 sm:mx-0 px-3 sm:px-0">
               <table className="w-full text-xs sm:text-sm">
                 <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50 whitespace-nowrap">
-                    <th className="sticky left-0 z-10 bg-slate-50 px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-slate-700 shadow-[1px_0_0_#e2e8f0]">
+                  <tr className="border-b border-gem-border bg-gem-bg whitespace-nowrap">
+                    <th className="sticky left-0 z-10 bg-gem-bg px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-gem-muted shadow-[1px_0_0_#ECE9E2]">
                       Customer
                     </th>
-                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-slate-700">
+                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-gem-muted">
                       Team No
                     </th>
-                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-slate-700">
+                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-gem-muted">
                       Date
                     </th>
-                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-slate-700">
+                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-gem-muted">
                       VPO
                     </th>
-                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-slate-700">
+                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-gem-muted">
                       PO No
                     </th>
-                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-slate-700">
+                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-gem-muted">
                       Ship t
                     </th>
-                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-slate-700">
+                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-gem-muted">
                       ItemID
                     </th>
-                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-center font-semibold text-slate-700">
+                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-center font-semibold text-gem-muted">
                       VD
                     </th>
-                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-center font-semibold text-slate-700">
+                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-center font-semibold text-gem-muted">
                       Qty
                     </th>
-                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-center font-semibold text-slate-700">
+                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-center font-semibold text-gem-muted">
                       PO
                     </th>
-                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-center font-semibold text-slate-700">
+                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-center font-semibold text-gem-muted">
                       WE
                     </th>
-                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-center font-semibold text-slate-700">
+                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-center font-semibold text-gem-muted">
                       CWTE
                     </th>
-                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-center font-semibold text-slate-700">
+                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-center font-semibold text-gem-muted">
                       RTS
                     </th>
-                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-slate-700">
+                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-gem-muted">
                       Status
                     </th>
-                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-center font-semibold text-slate-700">
+                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-center font-semibold text-gem-muted">
                       Priority
                     </th>
-                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-slate-700">
+                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-gem-muted">
                       Comment
                     </th>
                   </tr>
@@ -420,45 +420,45 @@ export default function ProductionPriority() {
                   {sampleOrders.map((order) => (
                     <tr
                       key={order.id}
-                      className="group whitespace-nowrap border-b border-slate-100 hover:bg-slate-50"
+                      className="group whitespace-nowrap border-b border-gem-divider hover:bg-gem-bg"
                     >
-                      <td className="sticky left-0 bg-white px-3 sm:px-4 py-2 sm:py-3 font-medium text-slate-900 shadow-[1px_0_0_#e2e8f0] group-hover:bg-slate-50">
+                      <td className="sticky left-0 bg-white px-3 sm:px-4 py-2 sm:py-3 font-medium text-gem-ink shadow-[1px_0_0_#ECE9E2] group-hover:bg-gem-bg">
                         {order.customer}
                       </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-slate-600">
+                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-gem-muted">
                         {order.teamNo}
                       </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-slate-600">
+                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-gem-muted">
                         {order.date}
                       </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-slate-600">
+                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-gem-muted">
                         {order.vpo}
                       </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-slate-600">
+                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-gem-muted">
                         {order.poNo}
                       </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-slate-600">
+                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-gem-muted">
                         {order.shipDate}
                       </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-slate-600">
+                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-gem-muted">
                         {order.itemId}
                       </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-center text-slate-600">
+                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-center text-gem-muted">
                         {order.vd}
                       </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-center text-slate-600">
+                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-center text-gem-muted">
                         {order.qty}
                       </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-center text-slate-600">
+                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-center text-gem-muted">
                         {order.po}
                       </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-center text-slate-600">
+                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-center text-gem-muted">
                         {order.we}
                       </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-center text-slate-600">
+                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-center text-gem-muted">
                         {order.cwte}
                       </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-center text-slate-600">
+                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-center text-gem-muted">
                         {order.rts}
                       </td>
                       <td className="px-3 sm:px-4 py-2 sm:py-3">
@@ -468,11 +468,11 @@ export default function ProductionPriority() {
                           {order.status}
                         </span>
                       </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-center font-semibold text-slate-900">
+                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-center font-semibold text-gem-ink">
                         {order.priority}
                       </td>
                       <td
-                        className="px-3 sm:px-4 py-2 sm:py-3 text-slate-600 max-w-xs truncate"
+                        className="px-3 sm:px-4 py-2 sm:py-3 text-gem-muted max-w-xs truncate"
                         title={order.comment}
                       >
                         {order.comment}
