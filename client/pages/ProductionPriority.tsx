@@ -1,7 +1,28 @@
-import { List, Grid3x3, ChevronDown } from "lucide-react";
+import {
+  Grid3x3,
+  List,
+  ChevronDown,
+  Search,
+  X,
+  Flame,
+  Clock,
+  TriangleAlert,
+} from "lucide-react";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
-import { Button } from "@/components/ui/button";
-import { useState } from "react";
+import { cn } from "@/lib/utils";
+import { useEffect, useMemo, useState } from "react";
+
+type Status =
+  | "Not Initiated"
+  | "Pending Diamonds"
+  | "Pending Metal"
+  | "In Progress"
+  | "QC Complete"
+  | "Being Shipped"
+  | "Delivered"
+  | "Hold";
+
+type Risk = "Ultra Rush" | "On Track" | "At Risk" | "Overdue" | "Needs Update";
 
 interface Order {
   id: string;
@@ -18,193 +39,86 @@ interface Order {
   we: number;
   cwte: number;
   rts: number;
-  gm: number;
-  custom: string;
-  status:
-    | "Not Initiated"
-    | "Pending Diamonds"
-    | "Pending Metal"
-    | "In Progress"
-    | "QC Complete"
-    | "Being Shipped"
-    | "Delivered"
-    | "Hold";
+  status: Status;
   priority: number;
-  comment: string;
+  risk: Risk;
+  lastEditedBy: string;
+  lastEditedDate: string;
 }
 
-const sampleOrders: Order[] = [
-  {
-    id: "1",
-    customer: "AMIR INC",
-    teamNo: "10366",
-    date: "2023-02-02",
-    vpo: "RECD2507108",
-    poNo: "2023-02-02",
-    shipDate: "NMSD217-14RE",
-    itemId: "SU193",
-    vd: 1,
-    qty: 0,
-    po: 1,
-    we: 0,
-    cwte: 0,
-    rts: 17,
-    gm: 0,
-    custom: "Hold",
-    status: "Not Initiated",
-    priority: 4,
-    comment: "Have metalwork and new",
-  },
-  {
-    id: "2",
-    customer: "AMIR INC",
-    teamNo: "10128",
-    date: "2023-07-15",
-    vpo: "500234",
-    poNo: "2023-07-18",
-    shipDate: "U88G025-14YGA",
-    itemId: "C3",
-    vd: 1,
-    qty: 1,
-    po: 0,
-    we: 0,
-    cwte: 0,
-    rts: 7,
-    gm: 0,
-    custom: "Hold",
-    status: "Pending Diamonds",
-    priority: 4,
-    comment: "Design issue",
-  },
-  {
-    id: "3",
-    customer: "AMIR INC",
-    teamNo: "10218",
-    date: "2023-07-23",
-    vpo: "500300",
-    poNo: "2023-07-07",
-    shipDate: "U88G025-14YGA",
-    itemId: "C3",
-    vd: 3,
-    qty: 0,
-    po: 0,
-    we: 0,
-    cwte: 0,
-    rts: 7,
-    gm: 0,
-    custom: "Hold",
-    status: "In Progress",
-    priority: 4,
-    comment: "Design issue",
-  },
-  {
-    id: "4",
-    customer: "AMIR INC",
-    teamNo: "10218",
-    date: "2023-07-23",
-    vpo: "500300",
-    poNo: "2023-07-07",
-    shipDate: "KUFQ916-14Y-E",
-    itemId: "C5",
-    vd: 1,
-    qty: 0,
-    po: 0,
-    we: 0,
-    cwte: 0,
-    rts: 7,
-    gm: 0,
-    custom: "In Progress",
-    status: "In Progress",
-    priority: 3,
-    comment: "Please see our email ab",
-  },
-  {
-    id: "5",
-    customer: "AMIR INC",
-    teamNo: "10326",
-    date: "2023-07-29",
-    vpo: "500304",
-    poNo: "2023-07-28",
-    shipDate: "L8401300-14YGA",
-    itemId: "C3",
-    vd: 4,
-    qty: 8,
-    po: 0,
-    we: 0,
-    cwte: 0,
-    rts: 7,
-    gm: 0,
-    custom: "QC Complete",
-    status: "QC Complete",
-    priority: 4,
-    comment: "aitksah",
-  },
-  {
-    id: "6",
-    customer: "AMIR INC",
-    teamNo: "10126",
-    date: "2023-07-29",
-    vpo: "500304",
-    poNo: "2023-07-29",
-    shipDate: "U8314400-14YGA",
-    itemId: "C3",
-    vd: 1,
-    qty: 0,
-    po: 0,
-    we: 0,
-    cwte: 0,
-    rts: 7,
-    gm: 0,
-    custom: "QC Complete",
-    status: "QC Complete",
-    priority: 2,
-    comment: "aitksah",
-  },
-  {
-    id: "7",
-    customer: "AMIR INC",
-    teamNo: "10126",
-    date: "2023-07-29",
-    vpo: "500304",
-    poNo: "2023-07-29",
-    shipDate: "U8314400-14YGA",
-    itemId: "C3",
-    vd: 1,
-    qty: 0,
-    po: 0,
-    we: 0,
-    cwte: 0,
-    rts: 7,
-    gm: 0,
-    custom: "In Progress",
-    status: "In Progress",
-    priority: 3,
-    comment: "2023-12-10 - aitksah",
-  },
-  {
-    id: "8",
-    customer: "AMIR INC",
-    teamNo: "10126",
-    date: "2023-07-29",
-    vpo: "500304",
-    poNo: "2023-07-29",
-    shipDate: "U8314475-14YGA",
-    itemId: "C3",
-    vd: 1,
-    qty: 1,
-    po: 0,
-    we: 0,
-    cwte: 0,
-    rts: 7,
-    gm: 0,
-    custom: "QC Complete",
-    status: "QC Complete",
-    priority: 2,
-    comment: "2023-12-10 - aitksah",
-  },
+// One cycle of each field, in the same order as the original 8 hand-built
+// rows — repeated below across a bigger set so every status/risk pill has
+// enough rows behind it to be worth filtering.
+const STATUS_CYCLE: Status[] = [
+  "Not Initiated",
+  "Pending Diamonds",
+  "In Progress",
+  "In Progress",
+  "QC Complete",
+  "QC Complete",
+  "Being Shipped",
+  "Hold",
 ];
+const RISK_CYCLE: Risk[] = [
+  "Overdue",
+  "Ultra Rush",
+  "On Track",
+  "At Risk",
+  "On Track",
+  "Needs Update",
+  "On Track",
+  "Overdue",
+];
+const CUSTOMER_CYCLE = [
+  "AMIR INC",
+  "SUNRISE JEWELS CO",
+  "NY DIAMOND HOUSE",
+  "GOLDEN STAR TRADING",
+];
+const SHIP_CODE_CYCLE = [
+  "NMSD217-14RE",
+  "U88G025-14YGA",
+  "U88G025-14YGA",
+  "KUFQ916-14Y-E",
+  "L8401300-14YGA",
+  "U8314400-14YGA",
+  "U8314400-14YGA",
+  "U8314475-14YGA",
+];
+const ITEM_ID_CYCLE = ["SU193", "C3", "C3", "C5", "C3", "C3", "C3", "C3"];
+const EDITOR_CYCLE = ["prodifj", "sahil", "sahil", "adit", "adit", "jainam", "sahil", "adit"];
 
-const statusBadgeMap: Record<Order["status"], string> = {
+// 40 rows = 5 full cycles, enough for two 20-row pages in the table view.
+const ORDER_COUNT = 40;
+
+const sampleOrders: Order[] = Array.from({ length: ORDER_COUNT }, (_, i) => {
+  const cycle = i % STATUS_CYCLE.length;
+  const month = 1 + (Math.floor(i / 28) % 12);
+  const day = 1 + (i % 28);
+  return {
+    id: String(i + 1),
+    customer: CUSTOMER_CYCLE[i % CUSTOMER_CYCLE.length],
+    teamNo: String(10100 + i * 17),
+    date: `2023-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`,
+    vpo: `500${200 + i}`,
+    poNo: `2023-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`,
+    shipDate: SHIP_CODE_CYCLE[cycle],
+    itemId: ITEM_ID_CYCLE[cycle],
+    vd: (i % 4) + 1,
+    qty: i % 6,
+    po: i % 3,
+    we: 0,
+    cwte: 0,
+    rts: 7 + (i % 10),
+    status: STATUS_CYCLE[cycle],
+    priority: (i % 4) + 1,
+    risk: RISK_CYCLE[cycle],
+    lastEditedBy: EDITOR_CYCLE[cycle],
+    lastEditedDate: `12/${String(1 + (i % 28)).padStart(2, "0")}`,
+  };
+});
+
+const statusBadgeMap: Record<Status, string> = {
   "Not Initiated": "text-gem-bad bg-gem-bad/10",
   "Pending Diamonds": "text-gem-warn bg-gem-warn/10",
   "Pending Metal": "text-gem-warn bg-gem-warn/10",
@@ -215,152 +129,292 @@ const statusBadgeMap: Record<Order["status"], string> = {
   Hold: "text-gem-muted bg-gem-border",
 };
 
+const ALL_STATUSES: Status[] = [
+  "Not Initiated",
+  "Pending Diamonds",
+  "Pending Metal",
+  "In Progress",
+  "QC Complete",
+  "Being Shipped",
+  "Delivered",
+  "Hold",
+];
+
+const RISK_META: Record<Risk, { dot: string; icon?: typeof Flame }> = {
+  "Ultra Rush": { dot: "bg-orange-500", icon: Flame },
+  "On Track": { dot: "bg-gem-good" },
+  "At Risk": { dot: "bg-gem-warn" },
+  Overdue: { dot: "bg-gem-bad" },
+  "Needs Update": { dot: "bg-gem-muted", icon: Clock },
+};
+
+const ALL_RISKS: Risk[] = ["Ultra Rush", "On Track", "At Risk", "Overdue", "Needs Update"];
+
+const statusActiveClass: Record<Status, string> = {
+  "Not Initiated": "border-gem-bad bg-gem-bad text-white",
+  "Pending Diamonds": "border-gem-warn bg-gem-warn text-white",
+  "Pending Metal": "border-gem-warn bg-gem-warn text-white",
+  "In Progress": "border-gem-info bg-gem-info text-white",
+  "QC Complete": "border-gem-good bg-gem-good text-white",
+  "Being Shipped": "border-gem-violet bg-gem-violet text-white",
+  Delivered: "border-gem-muted bg-gem-muted text-white",
+  Hold: "border-gem-muted bg-gem-muted text-white",
+};
+
+const riskActiveClass: Record<Risk, string> = {
+  "Ultra Rush": "border-orange-500 bg-orange-500 text-white",
+  "On Track": "border-gem-good bg-gem-good text-white",
+  "At Risk": "border-gem-warn bg-gem-warn text-white",
+  Overdue: "border-gem-bad bg-gem-bad text-white",
+  "Needs Update": "border-gem-muted bg-gem-muted text-white",
+};
+
+function pillClass(active: boolean, activeColorClass?: string) {
+  return cn(
+    "flex flex-shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors",
+    active
+      ? (activeColorClass ?? "border-gem-sidebar bg-gem-sidebar text-white")
+      : "border-gem-border bg-white text-gem-muted hover:border-gem-subtle",
+  );
+}
+
+function FilterSelect({ label }: { label: string }) {
+  return (
+    <div className="relative">
+      <select
+        defaultValue={label}
+        className="h-9 w-full appearance-none rounded-lg border border-gem-border bg-white px-3 pr-8 text-sm text-gem-ink hover:border-gem-subtle"
+      >
+        <option>{label}</option>
+      </select>
+      <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gem-subtle" />
+    </div>
+  );
+}
+
 export default function ProductionPriority() {
   const [viewMode, setViewMode] = useState<"list" | "kanban">("list");
-  const [selectedOrigin, setSelectedOrigin] = useState("All Origins");
-  const [selectedVendor, setSelectedVendor] = useState("All Vendors");
-  const [selectedPriority, setSelectedPriority] = useState("All Priority");
-  const [selectedOrders, setSelectedOrders] = useState("All Orders");
-  const [selectedStatus, setSelectedStatus] = useState("All Status");
+  const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState<Status | "All">("All");
+  const [riskFilter, setRiskFilter] = useState<Risk | "All">("All");
+  const [page, setPage] = useState(1);
+  const PAGE_SIZE = 20;
 
-  const getStatusCounts = () => {
-    const counts: Record<Order["status"], number> = {
-      "Not Initiated": 0,
-      "Pending Diamonds": 0,
-      "Pending Metal": 0,
-      "In Progress": 0,
-      "QC Complete": 0,
-      "Being Shipped": 0,
-      Delivered: 0,
-      Hold: 0,
-    };
-    sampleOrders.forEach((order) => {
-      counts[order.status]++;
-    });
+  const normalizedSearch = search.trim().toLowerCase();
+
+  const searchFiltered = useMemo(() => {
+    if (!normalizedSearch) return sampleOrders;
+    return sampleOrders.filter((o) =>
+      [o.customer, o.teamNo, o.poNo, o.itemId, o.vpo].some((f) =>
+        f.toLowerCase().includes(normalizedSearch),
+      ),
+    );
+  }, [normalizedSearch]);
+
+  const riskOnlyFiltered = useMemo(
+    () => (riskFilter === "All" ? searchFiltered : searchFiltered.filter((o) => o.risk === riskFilter)),
+    [searchFiltered, riskFilter],
+  );
+
+  const statusOnlyFiltered = useMemo(
+    () =>
+      statusFilter === "All" ? searchFiltered : searchFiltered.filter((o) => o.status === statusFilter),
+    [searchFiltered, statusFilter],
+  );
+
+  const visibleOrders = useMemo(
+    () => riskOnlyFiltered.filter((o) => statusFilter === "All" || o.status === statusFilter),
+    [riskOnlyFiltered, statusFilter],
+  );
+
+  // Back to page 1 whenever the result set changes underneath the pager.
+  useEffect(() => {
+    setPage(1);
+  }, [normalizedSearch, statusFilter, riskFilter]);
+
+  const pageCount = Math.max(1, Math.ceil(visibleOrders.length / PAGE_SIZE));
+  const currentPage = Math.min(page, pageCount);
+  const pagedOrders = useMemo(
+    () => visibleOrders.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE),
+    [visibleOrders, currentPage],
+  );
+
+  const statusCounts = useMemo(() => {
+    const counts: Record<Status, number> = Object.fromEntries(
+      ALL_STATUSES.map((s) => [s, 0]),
+    ) as Record<Status, number>;
+    riskOnlyFiltered.forEach((o) => counts[o.status]++);
     return counts;
-  };
+  }, [riskOnlyFiltered]);
 
-  const statusCounts = getStatusCounts();
+  const riskCounts = useMemo(() => {
+    const counts: Record<Risk, number> = Object.fromEntries(
+      ALL_RISKS.map((r) => [r, 0]),
+    ) as Record<Risk, number>;
+    statusOnlyFiltered.forEach((o) => counts[o.risk]++);
+    return counts;
+  }, [statusOnlyFiltered]);
+
+  const kanbanCounts = useMemo(() => {
+    const counts: Record<Status, number> = Object.fromEntries(
+      ALL_STATUSES.map((s) => [s, 0]),
+    ) as Record<Status, number>;
+    visibleOrders.forEach((o) => counts[o.status]++);
+    return counts;
+  }, [visibleOrders]);
 
   return (
     <DashboardShell
       title="Production priority"
       subtitle="Track production priorities and manufacturing schedules."
     >
-      <div>
-        {/* Filters Section */}
-        <div className="rounded-lg border border-gem-border bg-white p-3 sm:p-6 mb-4 sm:mb-6">
-          {/* Filter Dropdowns */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 mb-4">
-            <div>
-              <label className="block text-xs sm:text-sm font-medium text-gem-muted mb-1">
-                Origins
-              </label>
-              <div className="relative">
-                <select
-                  value={selectedOrigin}
-                  onChange={(e) => setSelectedOrigin(e.target.value)}
-                  className="w-full h-8 sm:h-9 px-3 border border-gem-border rounded-md text-xs sm:text-sm bg-white appearance-none cursor-pointer hover:border-gem-subtle"
-                >
-                  <option>All Origins</option>
-                </select>
-                <ChevronDown className="absolute right-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gem-subtle pointer-events-none" />
-              </div>
-              <p className="text-xs text-gem-subtle mt-1">Filter by Team No</p>
-            </div>
-
-            <div>
-              <label className="block text-xs sm:text-sm font-medium text-gem-muted mb-1">
-                Vendors
-              </label>
-              <div className="relative">
-                <select
-                  value={selectedVendor}
-                  onChange={(e) => setSelectedVendor(e.target.value)}
-                  className="w-full h-8 sm:h-9 px-3 border border-gem-border rounded-md text-xs sm:text-sm bg-white appearance-none cursor-pointer hover:border-gem-subtle"
-                >
-                  <option>All Vendors</option>
-                </select>
-                <ChevronDown className="absolute right-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gem-subtle pointer-events-none" />
-              </div>
-              <p className="text-xs text-gem-subtle mt-1">Filter by Item ID</p>
-            </div>
-
-            <div>
-              <label className="block text-xs sm:text-sm font-medium text-gem-muted mb-1">
-                Priority
-              </label>
-              <div className="relative">
-                <select
-                  value={selectedPriority}
-                  onChange={(e) => setSelectedPriority(e.target.value)}
-                  className="w-full h-8 sm:h-9 px-3 border border-gem-border rounded-md text-xs sm:text-sm bg-white appearance-none cursor-pointer hover:border-gem-subtle"
-                >
-                  <option>All Priority</option>
-                </select>
-                <ChevronDown className="absolute right-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gem-subtle pointer-events-none" />
-              </div>
-              <p className="text-xs text-gem-subtle mt-1">Filter by Customer</p>
-            </div>
-
-            <div>
-              <label className="block text-xs sm:text-sm font-medium text-gem-muted mb-1">
-                Orders
-              </label>
-              <div className="relative">
-                <select
-                  value={selectedOrders}
-                  onChange={(e) => setSelectedOrders(e.target.value)}
-                  className="w-full h-8 sm:h-9 px-3 border border-gem-border rounded-md text-xs sm:text-sm bg-white appearance-none cursor-pointer hover:border-gem-subtle"
-                >
-                  <option>All Orders</option>
-                </select>
-                <ChevronDown className="absolute right-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gem-subtle pointer-events-none" />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs sm:text-sm font-medium text-gem-muted mb-1">
-                Status
-              </label>
-              <div className="relative">
-                <select
-                  value={selectedStatus}
-                  onChange={(e) => setSelectedStatus(e.target.value)}
-                  className="w-full h-8 sm:h-9 px-3 border border-gem-border rounded-md text-xs sm:text-sm bg-white appearance-none cursor-pointer hover:border-gem-subtle"
-                >
-                  <option>All Status</option>
-                </select>
-                <ChevronDown className="absolute right-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gem-subtle pointer-events-none" />
-              </div>
-            </div>
+      <div className="flex flex-col gap-4">
+        {/* Toolbar: search + filter dropdowns + stuck toggle */}
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="relative min-w-[200px] flex-1">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gem-subtle" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search orders…"
+              className="h-9 w-full rounded-lg border border-gem-border bg-white pl-9 pr-8 text-sm text-gem-ink outline-none placeholder:text-gem-subtle focus:border-gem-accent"
+            />
+            {search && (
+              <button
+                type="button"
+                onClick={() => setSearch("")}
+                aria-label="Clear search"
+                className="absolute right-2.5 top-1/2 flex h-4 w-4 -translate-y-1/2 items-center justify-center text-gem-subtle hover:text-gem-ink"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
           </div>
-
-          {/* View Toggle */}
-          <div className="flex gap-2 pt-3 sm:pt-4 border-t border-gem-border">
-            <Button
-              onClick={() => setViewMode("list")}
-              variant={viewMode === "list" ? "default" : "outline"}
-              size="sm"
-              className="text-xs sm:text-sm"
-            >
-              <List className="h-3 sm:h-4 w-3 sm:w-4 mr-1 sm:mr-2" />
-              Table View
-            </Button>
-            <Button
-              onClick={() => setViewMode("kanban")}
-              variant={viewMode === "kanban" ? "default" : "outline"}
-              size="sm"
-              className="text-xs sm:text-sm"
-            >
-              <Grid3x3 className="h-3 sm:h-4 w-3 sm:w-4 mr-1 sm:mr-2" />
-              Kanban View
-            </Button>
+          <div className="w-[130px]">
+            <FilterSelect label="Origin" />
           </div>
+          <div className="w-[130px]">
+            <FilterSelect label="Vendor" />
+          </div>
+          <div className="w-[130px]">
+            <FilterSelect label="Orders" />
+          </div>
+          <div className="w-[130px]">
+            <FilterSelect label="Status" />
+          </div>
+          <div className="w-[130px]">
+            <FilterSelect label="Location" />
+          </div>
+          <button
+            type="button"
+            className="flex h-9 flex-shrink-0 items-center gap-1.5 rounded-lg border border-gem-border bg-white px-3 text-sm font-medium text-gem-subtle transition-colors hover:border-gem-subtle hover:text-gem-ink"
+          >
+            <TriangleAlert className="h-4 w-4" />
+            Stuck
+          </button>
+        </div>
+
+        {/* Status pills */}
+        <div className="flex gap-2 overflow-x-auto pb-1">
+          <button
+            type="button"
+            onClick={() => setStatusFilter("All")}
+            className={pillClass(statusFilter === "All")}
+          >
+            All
+          </button>
+          {ALL_STATUSES.map((status) => (
+            <button
+              key={status}
+              type="button"
+              onClick={() => setStatusFilter(status)}
+              className={pillClass(statusFilter === status, statusActiveClass[status])}
+            >
+              {status}
+              <span
+                className={cn(
+                  "rounded-full px-1.5 py-0.5 text-[11px]",
+                  statusFilter === status ? "bg-white/15" : "bg-gem-bg",
+                )}
+              >
+                {statusCounts[status]}
+              </span>
+            </button>
+          ))}
+        </div>
+
+        {/* Risk pills */}
+        <div className="flex gap-2 overflow-x-auto pb-1">
+          <button
+            type="button"
+            onClick={() => setRiskFilter("All")}
+            className={pillClass(riskFilter === "All")}
+          >
+            All Risk
+          </button>
+          {ALL_RISKS.map((risk) => {
+            const meta = RISK_META[risk];
+            const RiskIcon = meta.icon;
+            return (
+              <button
+                key={risk}
+                type="button"
+                onClick={() => setRiskFilter(risk)}
+                className={pillClass(riskFilter === risk, riskActiveClass[risk])}
+              >
+                {RiskIcon ? (
+                  <RiskIcon className={cn("h-3.5 w-3.5", riskFilter === risk ? "text-white" : meta.dot.replace("bg-", "text-"))} />
+                ) : (
+                  <span className={cn("h-1.5 w-1.5 rounded-full", meta.dot)} />
+                )}
+                {risk}
+                <span
+                  className={cn(
+                    "rounded-full px-1.5 py-0.5 text-[11px]",
+                    riskFilter === risk ? "bg-white/15" : "bg-gem-bg",
+                  )}
+                >
+                  {riskCounts[risk]}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* View tabs */}
+        <div className="flex gap-5 border-b border-gem-border">
+          <button
+            type="button"
+            onClick={() => setViewMode("list")}
+            className={cn(
+              "flex items-center gap-1.5 border-b-2 pb-2.5 text-sm font-semibold transition-colors",
+              viewMode === "list"
+                ? "border-gem-sidebar text-gem-ink"
+                : "border-transparent text-gem-subtle hover:text-gem-ink",
+            )}
+          >
+            <List className="h-4 w-4" />
+            Table View
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewMode("kanban")}
+            className={cn(
+              "flex items-center gap-1.5 border-b-2 pb-2.5 text-sm font-semibold transition-colors",
+              viewMode === "kanban"
+                ? "border-gem-sidebar text-gem-ink"
+                : "border-transparent text-gem-subtle hover:text-gem-ink",
+            )}
+          >
+            <Grid3x3 className="h-4 w-4" />
+            Kanban View
+          </button>
         </div>
 
         {/* List View */}
         {viewMode === "list" && (
+          <>
           <div className="rounded-lg border border-gem-border bg-white overflow-hidden">
             <div className="overflow-x-auto -mx-3 sm:mx-0 px-3 sm:px-0">
               <table className="w-full text-xs sm:text-sm">
@@ -411,88 +465,141 @@ export default function ProductionPriority() {
                     <th className="px-3 sm:px-4 py-2 sm:py-3 text-center font-semibold text-gem-muted">
                       Priority
                     </th>
+                    <th className="px-3 sm:px-4 py-2 sm:py-3 text-center font-semibold text-gem-muted">
+                      Risk
+                    </th>
                     <th className="px-3 sm:px-4 py-2 sm:py-3 text-left font-semibold text-gem-muted">
-                      Comment
+                      Last Edited
                     </th>
                   </tr>
                 </thead>
                 <tbody>
-                  {sampleOrders.map((order) => (
-                    <tr
-                      key={order.id}
-                      className="group whitespace-nowrap border-b border-gem-divider hover:bg-gem-bg"
-                    >
-                      <td className="sticky left-0 bg-white px-3 sm:px-4 py-2 sm:py-3 font-medium text-gem-ink shadow-[1px_0_0_#ECE9E2] group-hover:bg-gem-bg">
-                        {order.customer}
-                      </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-gem-muted">
-                        {order.teamNo}
-                      </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-gem-muted">
-                        {order.date}
-                      </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-gem-muted">
-                        {order.vpo}
-                      </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-gem-muted">
-                        {order.poNo}
-                      </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-gem-muted">
-                        {order.shipDate}
-                      </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-gem-muted">
-                        {order.itemId}
-                      </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-center text-gem-muted">
-                        {order.vd}
-                      </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-center text-gem-muted">
-                        {order.qty}
-                      </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-center text-gem-muted">
-                        {order.po}
-                      </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-center text-gem-muted">
-                        {order.we}
-                      </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-center text-gem-muted">
-                        {order.cwte}
-                      </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-center text-gem-muted">
-                        {order.rts}
-                      </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3">
-                        <span
-                          className={`inline-block px-2 py-1 rounded text-xs font-medium ${statusBadgeMap[order.status]}`}
-                        >
-                          {order.status}
-                        </span>
-                      </td>
-                      <td className="px-3 sm:px-4 py-2 sm:py-3 text-center font-semibold text-gem-ink">
-                        {order.priority}
-                      </td>
-                      <td
-                        className="px-3 sm:px-4 py-2 sm:py-3 text-gem-muted max-w-xs truncate"
-                        title={order.comment}
+                  {pagedOrders.map((order) => {
+                    const riskMeta = RISK_META[order.risk];
+                    const RiskIcon = riskMeta.icon;
+                    return (
+                      <tr
+                        key={order.id}
+                        className="group whitespace-nowrap border-b border-gem-divider hover:bg-gem-bg"
                       >
-                        {order.comment}
+                        <td className="sticky left-0 bg-white px-3 sm:px-4 py-2 sm:py-3 font-medium text-gem-ink shadow-[1px_0_0_#ECE9E2] group-hover:bg-gem-bg">
+                          {order.customer}
+                        </td>
+                        <td className="px-3 sm:px-4 py-2 sm:py-3 text-gem-muted">
+                          {order.teamNo}
+                        </td>
+                        <td className="px-3 sm:px-4 py-2 sm:py-3 text-gem-muted">
+                          {order.date}
+                        </td>
+                        <td className="px-3 sm:px-4 py-2 sm:py-3 text-gem-muted">
+                          {order.vpo}
+                        </td>
+                        <td className="px-3 sm:px-4 py-2 sm:py-3 text-gem-muted">
+                          {order.poNo}
+                        </td>
+                        <td className="px-3 sm:px-4 py-2 sm:py-3 text-gem-muted">
+                          {order.shipDate}
+                        </td>
+                        <td className="px-3 sm:px-4 py-2 sm:py-3 text-gem-muted">
+                          {order.itemId}
+                        </td>
+                        <td className="px-3 sm:px-4 py-2 sm:py-3 text-center text-gem-muted">
+                          {order.vd}
+                        </td>
+                        <td className="px-3 sm:px-4 py-2 sm:py-3 text-center text-gem-muted">
+                          {order.qty}
+                        </td>
+                        <td className="px-3 sm:px-4 py-2 sm:py-3 text-center text-gem-muted">
+                          {order.po}
+                        </td>
+                        <td className="px-3 sm:px-4 py-2 sm:py-3 text-center text-gem-muted">
+                          {order.we}
+                        </td>
+                        <td className="px-3 sm:px-4 py-2 sm:py-3 text-center text-gem-muted">
+                          {order.cwte}
+                        </td>
+                        <td className="px-3 sm:px-4 py-2 sm:py-3 text-center text-gem-muted">
+                          {order.rts}
+                        </td>
+                        <td className="px-3 sm:px-4 py-2 sm:py-3">
+                          <span
+                            className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium ${statusBadgeMap[order.status]}`}
+                          >
+                            {order.status}
+                            <ChevronDown className="h-3 w-3 opacity-60" />
+                          </span>
+                        </td>
+                        <td className="px-3 sm:px-4 py-2 sm:py-3 text-center font-semibold text-gem-ink">
+                          {order.priority}
+                        </td>
+                        <td className="px-3 sm:px-4 py-2 sm:py-3 text-center" title={order.risk}>
+                          {RiskIcon ? (
+                            <RiskIcon className={cn("mx-auto h-4 w-4", riskMeta.dot.replace("bg-", "text-"))} />
+                          ) : (
+                            <span className={cn("mx-auto block h-2 w-2 rounded-full", riskMeta.dot)} />
+                          )}
+                        </td>
+                        <td className="px-3 sm:px-4 py-2 sm:py-3 text-gem-muted">
+                          <span className="font-medium text-gem-ink">{order.lastEditedBy}</span>{" "}
+                          {order.lastEditedDate}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                  {visibleOrders.length === 0 && (
+                    <tr>
+                      <td colSpan={16} className="px-4 py-10 text-center text-sm text-gem-subtle">
+                        No orders match these filters.
                       </td>
                     </tr>
-                  ))}
+                  )}
                 </tbody>
               </table>
             </div>
           </div>
+
+          {visibleOrders.length > 0 && (
+            <div className="flex flex-wrap items-center justify-between gap-3 px-1 text-sm text-gem-muted">
+              <span>
+                Showing{" "}
+                <span className="font-medium text-gem-ink">
+                  {(currentPage - 1) * PAGE_SIZE + 1}–
+                  {Math.min(currentPage * PAGE_SIZE, visibleOrders.length)}
+                </span>{" "}
+                of <span className="font-medium text-gem-ink">{visibleOrders.length}</span> orders
+              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setPage((p) => Math.max(1, p - 1))}
+                  disabled={currentPage === 1}
+                  className="rounded-lg border border-gem-border px-3 py-1.5 text-sm font-medium text-gem-ink transition-colors hover:border-gem-subtle disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  Previous
+                </button>
+                <span className="px-1 text-xs text-gem-subtle">
+                  Page {currentPage} of {pageCount}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setPage((p) => Math.min(pageCount, p + 1))}
+                  disabled={currentPage === pageCount}
+                  className="rounded-lg border border-gem-border px-3 py-1.5 text-sm font-medium text-gem-ink transition-colors hover:border-gem-subtle disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  Next
+                </button>
+              </div>
+            </div>
+          )}
+        </>
         )}
 
         {/* Kanban View */}
         {viewMode === "kanban" && (
           <div className="overflow-x-auto pb-2">
             <div className="flex items-start gap-4">
-              {Object.entries(statusCounts).map(([status, count]) => {
-                const orders = sampleOrders.filter(
-                  (order) => order.status === status,
-                );
+              {ALL_STATUSES.map((status) => {
+                const orders = visibleOrders.filter((order) => order.status === status);
                 return (
                   <div
                     key={status}
@@ -504,9 +611,9 @@ export default function ProductionPriority() {
                         {status}
                       </h3>
                       <span
-                        className={`rounded-full px-2 py-0.5 text-xs font-semibold ${statusBadgeMap[status as Order["status"]]}`}
+                        className={`rounded-full px-2 py-0.5 text-xs font-semibold ${statusBadgeMap[status]}`}
                       >
-                        {count}
+                        {kanbanCounts[status]}
                       </span>
                     </div>
 

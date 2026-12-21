@@ -4,7 +4,7 @@ import { RiskSummaryCards } from "@/components/dashboard/RiskSummaryCards";
 import { QuickView } from "@/components/dashboard/QuickView";
 
 export default function Index() {
-  const userName = "Sankalp";
+  const userName = "Alex";
 
   return (
     <DashboardShell
